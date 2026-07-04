@@ -1,0 +1,1256 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AgroChain Global - Supply Chain Intelligence</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, sans-serif; }
+  :root {
+    --azul-marinho: #0c2340;
+    --azul-profundo: #1e3a8a;
+    --azul-oceano: #0ea5e9;
+    --dourado: #d4a574;
+    --dourado-claro: #fbbf24;
+    --roxo: #6d28d9;
+    --grad-principal: linear-gradient(135deg, #0c2340 0%, #1e3a8a 60%, #0ea5e9 100%);
+    --grad-dourado: linear-gradient(135deg, #d4a574 0%, #fbbf24 100%);
+    --fundo: #f1f5f9;
+    --card: #ffffff;
+    --texto: #1e293b;
+    --sucesso: #059669;
+    --alerta: #d97706;
+    --perigo: #dc2626;
+    --borda: #e2e8f0;
+  }
+  body { background: var(--fundo); color: var(--texto); min-height: 100vh; }
+
+  /* HEADER GLOBAL */
+  header {
+    background: var(--grad-principal);
+    color: white;
+    padding: 18px 40px;
+    box-shadow: 0 4px 25px rgba(12,35,64,0.35);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  header .brand { display: flex; align-items: center; gap: 14px; }
+  header .logo {
+    width: 44px; height: 44px;
+    background: var(--grad-dourado);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.5rem;
+    box-shadow: 0 4px 12px rgba(212,165,116,0.4);
+  }
+  header h1 { font-size: 1.4rem; letter-spacing: 0.5px; }
+  header h1 span { color: var(--dourado-claro); font-weight: 300; }
+  header .subtitle { font-size: 0.75rem; opacity: 0.75; letter-spacing: 2px; text-transform: uppercase; }
+  nav { display: flex; gap: 8px; flex-wrap: wrap; }
+  nav button {
+    background: rgba(255,255,255,0.08);
+    color: white;
+    border: 1px solid rgba(255,255,255,0.2);
+    padding: 9px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 500;
+    font-size: 0.88rem;
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  nav button:hover, nav button.active {
+    background: var(--grad-dourado);
+    color: var(--azul-marinho);
+    border-color: transparent;
+    font-weight: 700;
+  }
+
+  main { padding: 28px 40px; max-width: 1500px; margin: 0 auto; }
+  .page { display: none; animation: fadeIn 0.4s; }
+  .page.active { display: block; }
+  @keyframes fadeIn { from {opacity:0; transform:translateY(10px);} to {opacity:1; transform:translateY(0);} }
+
+  h2.section-title {
+    color: var(--azul-marinho);
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 3px solid var(--dourado);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  /* KPIs */
+  .kpis {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 18px;
+    margin-bottom: 28px;
+  }
+  .kpi-card {
+    background: var(--card);
+    padding: 22px;
+    border-radius: 14px;
+    box-shadow: 0 4px 18px rgba(12,35,64,0.08);
+    border-left: 5px solid var(--azul-profundo);
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.2s;
+  }
+  .kpi-card:hover { transform: translateY(-3px); }
+  .kpi-card.dourado { border-left-color: var(--dourado); }
+  .kpi-card.verde { border-left-color: var(--sucesso); }
+  .kpi-card.alerta { border-left-color: var(--alerta); }
+  .kpi-card.perigo { border-left-color: var(--perigo); }
+  .kpi-card::after {
+    content: '';
+    position: absolute;
+    top: 0; right: 0;
+    width: 80px; height: 80px;
+    background: radial-gradient(circle, rgba(14,165,233,0.08) 0%, transparent 70%);
+    border-radius: 50%;
+    transform: translate(30%, -30%);
+  }
+  .kpi-card h3 { font-size: 0.78rem; color: #64748b; text-transform: uppercase; margin-bottom: 8px; letter-spacing: 0.5px; }
+  .kpi-card .valor { font-size: 1.7rem; font-weight: 700; color: var(--azul-marinho); }
+  .kpi-card .sub { font-size: 0.78rem; color: #64748b; margin-top: 6px; }
+  .kpi-card .icone {
+    position: absolute;
+    top: 18px; right: 18px;
+    font-size: 1.6rem;
+    opacity: 0.4;
+  }
+
+  /* GRID DE GRÁFICOS */
+  .charts-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 25px;
+  }
+  .charts-grid.triple { grid-template-columns: 1fr 1fr 1fr; }
+  .chart-card {
+    background: var(--card);
+    padding: 20px;
+    border-radius: 14px;
+    box-shadow: 0 4px 18px rgba(12,35,64,0.08);
+  }
+  .chart-card.full { grid-column: 1 / -1; }
+  .chart-card h3 {
+    color: var(--azul-marinho);
+    margin-bottom: 15px;
+    font-size: 0.95rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .chart-card h3 .tag {
+    font-size: 0.7rem;
+    background: var(--grad-dourado);
+    color: var(--azul-marinho);
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-weight: 700;
+  }
+  canvas { max-width: 100%; display: block; }
+
+  /* FLUXO SANKEY SIMPLIFICADO */
+  .fluxo-card {
+    background: var(--card);
+    padding: 25px;
+    border-radius: 14px;
+    box-shadow: 0 4px 18px rgba(12,35,64,0.08);
+    margin-bottom: 25px;
+  }
+  .fluxo-grid {
+    display: grid;
+    grid-template-columns: 1fr 40px 1fr 40px 1fr;
+    gap: 10px;
+    align-items: stretch;
+    margin-top: 15px;
+  }
+  .fluxo-coluna {
+    background: #f8fafc;
+    border-radius: 10px;
+    padding: 15px;
+    border: 2px solid var(--borda);
+  }
+  .fluxo-coluna h4 {
+    color: var(--azul-marinho);
+    font-size: 0.85rem;
+    margin-bottom: 12px;
+    text-align: center;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--dourado);
+  }
+  .fluxo-item {
+    background: white;
+    padding: 8px 10px;
+    margin-bottom: 6px;
+    border-radius: 6px;
+    font-size: 0.8rem;
+    border-left: 3px solid var(--azul-oceano);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .fluxo-item .vol { font-weight: 700; color: var(--azul-profundo); font-size: 0.75rem; }
+  .fluxo-seta {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.8rem;
+    color: var(--dourado);
+  }
+
+  /* FORMULÁRIO */
+  .form-card {
+    background: var(--card);
+    padding: 28px;
+    border-radius: 14px;
+    box-shadow: 0 4px 18px rgba(12,35,64,0.08);
+  }
+  .form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 14px;
+  }
+  .form-group { display: flex; flex-direction: column; }
+  .form-group.full { grid-column: 1 / -1; }
+  .form-group.span2 { grid-column: span 2; }
+  label {
+    font-weight: 600;
+    margin-bottom: 5px;
+    color: var(--azul-marinho);
+    font-size: 0.85rem;
+  }
+  input, select {
+    padding: 9px 11px;
+    border: 2px solid var(--borda);
+    border-radius: 8px;
+    font-size: 0.9rem;
+    transition: border-color 0.2s;
+  }
+  input:focus, select:focus {
+    outline: none;
+    border-color: var(--azul-oceano);
+  }
+  .btn {
+    background: var(--grad-principal);
+    color: white;
+    border: none;
+    padding: 11px 22px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(12,35,64,0.3); }
+  .btn-dourado { background: var(--grad-dourado); color: var(--azul-marinho); }
+  .btn-danger { background: linear-gradient(135deg, #dc2626, #991b1b); }
+  .btn-sm { padding: 5px 11px; font-size: 0.8rem; }
+
+  /* TABELA */
+  .table-container {
+    background: var(--card);
+    border-radius: 14px;
+    box-shadow: 0 4px 18px rgba(12,35,64,0.08);
+    overflow: hidden;
+    margin-top: 20px;
+  }
+  .table-header {
+    padding: 18px 22px;
+    background: var(--grad-principal);
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .table-header h3 { font-size: 1rem; }
+  .filters { display: flex; gap: 8px; flex-wrap: wrap; }
+  .filters select { padding: 7px 10px; border-radius: 6px; border: none; font-size: 0.85rem; }
+  table { width: 100%; border-collapse: collapse; }
+  th {
+    background: #f8fafc;
+    padding: 11px;
+    text-align: left;
+    font-weight: 600;
+    color: var(--azul-marinho);
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    border-bottom: 2px solid var(--borda);
+  }
+  td {
+    padding: 11px;
+    border-bottom: 1px solid var(--borda);
+    font-size: 0.85rem;
+  }
+  tr:hover { background: #f8fafc; }
+  .badge {
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    display: inline-block;
+  }
+  .badge-armazem { background: #e0e7ff; color: #3730a3; }
+  .badge-transito { background: #dbeafe; color: #1e40af; }
+  .badge-atracando { background: #fef3c7; color: #92400e; }
+  .badge-embarcado { background: #d1fae5; color: #065f46; }
+  .badge-alto-mar { background: #cffafe; color: #155e75; }
+  .badge-entregue { background: #dcfce7; color: #166534; }
+  .badge-alfandega { background: #fee2e2; color: #991b1b; }
+  .badge-atrasado { background: #fecaca; color: #7f1d1d; animation: pulse 1.5s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1;} 50%{opacity:0.6;} }
+
+  .modal-badge {
+    padding: 3px 8px;
+    border-radius: 4px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    display: inline-block;
+  }
+  .modal-rodo { background: #fef3c7; color: #92400e; }
+  .modal-ferro { background: #e0e7ff; color: #3730a3; }
+  .modal-hidro { background: #cffafe; color: #155e75; }
+  .modal-cabot { background: #fce7f3; color: #9f1239; }
+
+  .alerta-box {
+    background: #fef3c7;
+    border-left: 5px solid var(--alerta);
+    padding: 14px 18px;
+    border-radius: 8px;
+    margin-bottom: 18px;
+    color: #78350f;
+    font-weight: 500;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+  }
+  .alerta-box.critico {
+    background: #fee2e2;
+    border-left-color: var(--perigo);
+    color: #7f1d1d;
+  }
+  .alerta-box .icone { font-size: 1.5rem; }
+
+  /* GARGALOS */
+  .gargalos-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 15px;
+    margin-top: 20px;
+  }
+  .gargalo-card {
+    background: var(--card);
+    padding: 18px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(12,35,64,0.08);
+    border-top: 4px solid var(--alerta);
+  }
+  .gargalo-card.critico { border-top-color: var(--perigo); }
+  .gargalo-card .titulo {
+    font-weight: 700;
+    color: var(--azul-marinho);
+    margin-bottom: 6px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .gargalo-card .desc { font-size: 0.85rem; color: #64748b; margin-bottom: 10px; }
+  .gargalo-card .metrica {
+    display: flex;
+    justify-content: space-between;
+    padding: 6px 0;
+    border-top: 1px solid var(--borda);
+    font-size: 0.85rem;
+  }
+  .gargalo-card .metrica strong { color: var(--azul-marinho); }
+
+  .toast {
+    position: fixed;
+    top: 90px;
+    right: 20px;
+    background: var(--sucesso);
+    color: white;
+    padding: 14px 22px;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    z-index: 1000;
+    animation: slideIn 0.3s;
+    font-weight: 500;
+  }
+  @keyframes slideIn { from {transform: translateX(400px);} to {transform: translateX(0);} }
+
+  @media (max-width: 900px) {
+    .charts-grid, .charts-grid.triple, .form-grid { grid-template-columns: 1fr; }
+    .form-group.span2 { grid-column: span 1; }
+    .fluxo-grid { grid-template-columns: 1fr; }
+    .fluxo-seta { transform: rotate(90deg); }
+    main { padding: 18px; }
+    header { padding: 14px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <div class="logo">🌾</div>
+    <div>
+      <h1>Agro<span>Chain</span> Global</h1>
+      <div class="subtitle">Supply Chain Intelligence · Brasil → Mundo</div>
+    </div>
+  </div>
+  <nav>
+    <button class="nav-btn active" data-page="dashboard">🌐 Visão Global</button>
+    <button class="nav-btn" data-page="embarques">📦 Embarques</button>
+    <button class="nav-btn" data-page="rotas">🛤️ Rotas</button>
+    <button class="nav-btn" data-page="modais">⚓ Modais & Portos</button>
+    <button class="nav-btn" data-page="gargalos">⚠️ Gargalos</button>
+  </nav>
+</header>
+
+<main>
+
+  <!-- VISÃO GLOBAL -->
+  <section id="dashboard" class="page active">
+    <h2 class="section-title">🌐 Visão Global da Cadeia Logística</h2>
+
+    <div class="kpis">
+      <div class="kpi-card dourado">
+        <span class="icone">⚖️</span>
+        <h3>Volume Total Embarcado</h3>
+        <div class="valor" id="kpi-volume">0 mil t</div>
+        <div class="sub">Safra 2025/26 · Acumulado</div>
+      </div>
+      <div class="kpi-card">
+        <span class="icone">💵</span>
+        <h3>Receita de Exportação</h3>
+        <div class="valor" id="kpi-receita">US$ 0 bi</div>
+        <div class="sub">FOB · Portos brasileiros</div>
+      </div>
+      <div class="kpi-card verde">
+        <span class="icone">🚢</span>
+        <h3>Embarques Ativos</h3>
+        <div class="valor" id="kpi-ativos">0</div>
+        <div class="sub">Em trânsito / alto-mar</div>
+      </div>
+      <div class="kpi-card alerta">
+        <span class="icone">⏱️</span>
+        <h3>Tempo Médio de Trânsito</h3>
+        <div class="valor" id="kpi-tempo">0 dias</div>
+        <div class="sub">Fazenda → Destino final</div>
+      </div>
+      <div class="kpi-card perigo">
+        <span class="icone">🚨</span>
+        <h3>Gargalos Críticos</h3>
+        <div class="valor" id="kpi-gargalos">0</div>
+        <div class="sub">Atrasos + Retenções</div>
+      </div>
+      <div class="kpi-card">
+        <span class="icone">💰</span>
+        <h3>Custo Logístico Médio</h3>
+        <div class="valor" id="kpi-custo">US$ 0/t</div>
+        <div class="sub">Custo Brasil</div>
+      </div>
+    </div>
+
+    <div class="fluxo-card">
+      <h3 style="color:var(--azul-marinho); margin-bottom: 5px;">🗺️ Fluxo Principal da Safra · Origem → Porto → Destino</h3>
+      <p style="color:#64748b; font-size:0.85rem; margin-bottom: 10px;">Corredor de exportação da soja e milho brasileiros</p>
+      <div class="fluxo-grid">
+        <div class="fluxo-coluna">
+          <h4>🌾 ORIGENS (Regiões Produtoras)</h4>
+          <div id="fluxo-origens"></div>
+        </div>
+        <div class="fluxo-seta">➜</div>
+        <div class="fluxo-coluna">
+          <h4>⚓ PORTOS DE EXPORTAÇÃO</h4>
+          <div id="fluxo-portos"></div>
+        </div>
+        <div class="fluxo-seta">➜</div>
+        <div class="fluxo-coluna">
+          <h4>🌍 MERCADOS IMPORTADORES</h4>
+          <div id="fluxo-destinos"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="charts-grid">
+      <div class="chart-card">
+        <h3>🚛 Matriz de Modais <span class="tag">Custo Brasil</span></h3>
+        <canvas id="chart-modais" width="450" height="300"></canvas>
+      </div>
+      <div class="chart-card">
+        <h3>📦 Volume por Produto</h3>
+        <canvas id="chart-produtos" width="450" height="300"></canvas>
+      </div>
+      <div class="chart-card">
+        <h3>⚓ Ranking de Portos</h3>
+        <canvas id="chart-portos" width="450" height="300"></canvas>
+      </div>
+      <div class="chart-card">
+        <h3>🌎 Destinos de Exportação</h3>
+        <canvas id="chart-destinos" width="450" height="300"></canvas>
+      </div>
+    </div>
+  </section>
+
+  <!-- EMBARQUES -->
+  <section id="embarques" class="page">
+    <h2 class="section-title">📦 Gestão de Embarques</h2>
+
+    <div class="form-card">
+      <h3 style="color:var(--azul-marinho); margin-bottom:15px;">Registrar Novo Embarque</h3>
+      <form id="form-embarque">
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Produto</label>
+            <select id="produto" required></select>
+          </div>
+          <div class="form-group">
+            <label>Origem (Região Produtora)</label>
+            <select id="origem" required></select>
+          </div>
+          <div class="form-group">
+            <label>Porto de Saída</label>
+            <select id="porto" required></select>
+          </div>
+          <div class="form-group">
+            <label>País de Destino</label>
+            <select id="destino" required></select>
+          </div>
+          <div class="form-group">
+            <label>Modal Principal</label>
+            <select id="modal" required>
+              <option value="Rodoviário">🚛 Rodoviário</option>
+              <option value="Ferroviário">🚂 Ferroviário</option>
+              <option value="Hidroviário">🚢 Hidroviário</option>
+              <option value="Cabotagem">⛴️ Cabotagem</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Volume (toneladas)</label>
+            <input type="number" id="volume" min="1" required placeholder="Ex: 25000">
+          </div>
+          <div class="form-group">
+            <label>Operador Logístico</label>
+            <select id="operador" required>
+              <option value="Rumo Logística">Rumo Logística</option>
+              <option value="JBS Logistics">JBS Logistics</option>
+              <option value="Bunge">Bunge</option>
+              <option value="Cargill">Cargill</option>
+              <option value="Amaggi">Amaggi</option>
+              <option value="Louis Dreyfus">Louis Dreyfus</option>
+              <option value="Maersk">Maersk</option>
+              <option value="MSC">MSC</option>
+              <option value="CMA CGM">CMA CGM</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Tempo de Trânsito (dias)</label>
+            <input type="number" id="tempo" min="1" required placeholder="Ex: 42">
+          </div>
+          <div class="form-group">
+            <label>Status</label>
+            <select id="status" required>
+              <option value="Em Armazém">Em Armazém</option>
+              <option value="Em Trânsito Interno">Em Trânsito Interno</option>
+              <option value="Atracando">Atracando</option>
+              <option value="Embarcado">Embarcado</option>
+              <option value="Em Alto-Mar">Em Alto-Mar</option>
+              <option value="Entregue">Entregue</option>
+              <option value="Retido Alfândega">Retido Alfândega</option>
+              <option value="Atrasado">Atrasado</option>
+            </select>
+          </div>
+          <div class="form-group span2">
+            <label>Custo Logístico Total (US$)</label>
+            <input type="number" id="custo" min="0" step="0.01" required placeholder="Ex: 875000">
+          </div>
+        </div>
+        <br>
+        <button type="submit" class="btn btn-dourado">💾 Registrar Embarque</button>
+        <button type="button" class="btn btn-danger" onclick="resetarDados()" style="margin-left:10px;">🔄 Resetar Dados</button>
+      </form>
+    </div>
+
+    <div class="table-container">
+      <div class="table-header">
+        <h3>📋 Embarques Registrados</h3>
+        <div class="filters">
+          <select id="filtro-status">
+            <option value="">Todos os status</option>
+          </select>
+          <select id="filtro-modal">
+            <option value="">Todos os modais</option>
+          </select>
+          <select id="filtro-produto">
+            <option value="">Todos os produtos</option>
+          </select>
+        </div>
+      </div>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th><th>Produto</th><th>Rota</th><th>Modal</th><th>Volume</th><th>Operador</th><th>Dias</th><th>Custo/t</th><th>Status</th><th>Ação</th>
+            </tr>
+          </thead>
+          <tbody id="tabela-embarques"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ROTAS -->
+  <section id="rotas" class="page">
+    <h2 class="section-title">🛤️ Análise de Rotas Estratégicas</h2>
+    <p style="color:#64748b; margin-bottom:20px;">Corredores de exportação mais utilizados · Origem → Porto → Destino</p>
+
+    <div class="charts-grid">
+      <div class="chart-card full">
+        <h3>🏆 Top 10 Rotas por Volume (mil toneladas)</h3>
+        <canvas id="chart-rotas" width="1200" height="400"></canvas>
+      </div>
+      <div class="chart-card">
+        <h3>🌾 Origens Mais Ativas</h3>
+        <canvas id="chart-origens" width="450" height="300"></canvas>
+      </div>
+      <div class="chart-card">
+        <h3>⏱️ Tempo Médio por Rota (dias)</h3>
+        <canvas id="chart-tempo-rota" width="450" height="300"></canvas>
+      </div>
+    </div>
+  </section>
+
+  <!-- MODAIS & PORTOS -->
+  <section id="modais" class="page">
+    <h2 class="section-title">⚓ Modais de Transporte & Portos</h2>
+
+    <div class="alerta-box">
+      <span class="icone">📊</span>
+      <div>
+        <strong>Matriz de Transportes do Brasil:</strong> O país ainda depende fortemente do modal rodoviário (~65%),
+        enquanto nos EUA esse índice é de ~25%. A ferrovia e hidrovia são estratégicas para reduzir o Custo Brasil.
+      </div>
+    </div>
+
+    <div class="charts-grid">
+      <div class="chart-card">
+        <h3>🚛 Share por Modal <span class="tag">% Volume</span></h3>
+        <canvas id="chart-modal-share" width="450" height="320"></canvas>
+      </div>
+      <div class="chart-card">
+        <h3>💰 Custo Médio por Modal (US$/t)</h3>
+        <canvas id="chart-custo-modal" width="450" height="320"></canvas>
+      </div>
+      <div class="chart-card full">
+        <h3>⚓ Movimentação por Porto (mil toneladas)</h3>
+        <canvas id="chart-portos-full" width="1200" height="350"></canvas>
+      </div>
+    </div>
+  </section>
+
+  <!-- GARGALOS -->
+  <section id="gargalos" class="page">
+    <h2 class="section-title">⚠️ Gestão de Gargalos & Riscos</h2>
+
+    <div id="alertas-gargalos"></div>
+
+    <div class="charts-grid">
+      <div class="chart-card">
+        <h3>🚨 Distribuição de Ocorrências</h3>
+        <canvas id="chart-gargalos" width="450" height="300"></canvas>
+      </div>
+      <div class="chart-card">
+        <h3>📉 Impacto Financeiro por Tipo (US$ Mi)</h3>
+        <canvas id="chart-impacto" width="450" height="300"></canvas>
+      </div>
+    </div>
+
+    <h3 style="color:var(--azul-marinho); margin: 25px 0 10px;">🔥 Gargalos Identificados na Cadeia</h3>
+    <div class="gargalos-grid" id="lista-gargalos"></div>
+  </section>
+
+</main>
+
+<script>
+/* =========================================================
+   CONFIGURAÇÃO DA CADEIA LOGÍSTICA GLOBAL DO AGRO
+========================================================= */
+const PRODUTOS = ["Soja em Grão","Milho","Farelo de Soja","Algodão em Pluma","Café Arábica","Carne Bovina","Suco de Laranja","Farelo de Trigo"];
+const ORIGENS = [
+  "MT - Sorriso","MT - Lucas do Rio Verde","MT - Sinop","MS - Maracaju","MS - Dourados",
+  "GO - Rio Verde","PR - Cascavel","RS - Passo Fundo","BA - LEM (MATOPIBA)","MA - Balsas",
+  "MG - Patrocínio","SP - Ribeirão Preto"
+];
+const PORTOS = ["Santos (SP)","Paranaguá (PR)","Itaqui (MA)","Barcarena (PA)","Santarém (PA)","Rio Grande (RS)","Vitória (ES)"];
+const DESTINOS = ["China","União Europeia","Estados Unidos","Irã","Turquia","Japão","Tailândia","Egito","Bangladesh","Indonésia","Argélia","Países Baixos"];
+const MODAIS = ["Rodoviário","Ferroviário","Hidroviário","Cabotagem"];
+const STATUS = ["Em Armazém","Em Trânsito Interno","Atracando","Embarcado","Em Alto-Mar","Entregue","Retido Alfândega","Atrasado"];
+const OPERADORES = ["Rumo Logística","JBS Logistics","Bunge","Cargill","Amaggi","Louis Dreyfus","Maersk","MSC","CMA CGM"];
+
+/* =========================================================
+   PERSISTÊNCIA
+========================================================= */
+const STORAGE_KEY = "agrochain_embarques";
+function saveShipments(data) { localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); }
+function loadShipments() { const d = localStorage.getItem(STORAGE_KEY); return d ? JSON.parse(d) : null; }
+
+/* =========================================================
+   DADOS INICIAIS - REALIDADE DO AGRO BRASILEIRO
+   Safra 2025/26 · Corredores reais de exportação
+========================================================= */
+function gerarDadosIniciais() {
+  const embarques = [
+    // CORREDOR SOJA MT → SANTOS → CHINA (maior fluxo do agro BR)
+    {id:1, produto:"Soja em Grão", origem:"MT - Sorriso", porto:"Santos (SP)", destino:"China", modal:"Rodoviário", volume:45000, operador:"Bunge", tempo:52, status:"Em Alto-Mar", custo:1575000},
+    {id:2, produto:"Soja em Grão", origem:"MT - Lucas do Rio Verde", porto:"Santos (SP)", destino:"China", modal:"Rodoviário", volume:38000, operador:"Cargill", tempo:48, status:"Embarcado", custo:1330000},
+    {id:3, produto:"Soja em Grão", origem:"MT - Sinop", porto:"Santarém (PA)", destino:"China", modal:"Hidroviário", volume:55000, operador:"Amaggi", tempo:38, status:"Em Alto-Mar", custo:1430000},
+    {id:4, produto:"Soja em Grão", origem:"GO - Rio Verde", porto:"Santos (SP)", destino:"União Europeia", modal:"Ferroviário", volume:32000, operador:"Rumo Logística", tempo:45, status:"Entregue", custo:960000},
+    {id:5, produto:"Soja em Grão", origem:"BA - LEM (MATOPIBA)", porto:"Itaqui (MA)", destino:"China", modal:"Ferroviário", volume:42000, operador:"Louis Dreyfus", tempo:40, status:"Atracando", custo:1050000},
+    {id:6, produto:"Soja em Grão", origem:"MS - Maracaju", porto:"Paranaguá (PR)", destino:"Tailândia", modal:"Rodoviário", volume:28000, operador:"Bunge", tempo:55, status:"Em Alto-Mar", custo:980000},
+    {id:7, produto:"Soja em Grão", origem:"MT - Sorriso", porto:"Santos (SP)", destino:"Países Baixos", modal:"Rodoviário", volume:35000, operador:"Cargill", tempo:62, status:"Em Alto-Mar", custo:1295000},
+    {id:8, produto:"Soja em Grão", origem:"MA - Balsas", porto:"Itaqui (MA)", destino:"Indonésia", modal:"Rodoviário", volume:30000, operador:"Amaggi", tempo:58, status:"Atrasado", custo:1140000},
+
+    // CORREDOR MILHO MS/MT/PR → PARANAGUA → IRÃ/EGITO
+    {id:9, produto:"Milho", origem:"MS - Dourados", porto:"Paranaguá (PR)", destino:"Irã", modal:"Rodoviário", volume:50000, operador:"Cargill", tempo:60, status:"Em Alto-Mar", custo:1500000},
+    {id:10, produto:"Milho", origem:"MT - Sinop", porto:"Santarém (PA)", destino:"Egito", modal:"Hidroviário", volume:48000, operador:"Amaggi", tempo:42, status:"Embarcado", custo:1248000},
+    {id:11, produto:"Milho", origem:"PR - Cascavel", porto:"Paranaguá (PR)", destino:"Japão", modal:"Rodoviário", volume:25000, operador:"Louis Dreyfus", tempo:65, status:"Em Alto-Mar", custo:875000},
+    {id:12, produto:"Milho", origem:"GO - Rio Verde", porto:"Santos (SP)", destino:"Bangladesh", modal:"Ferroviário", volume:35000, operador:"Bunge", tempo:70, status:"Atrasado", custo:1155000},
+
+    // FARELO DE SOJA → UE
+    {id:13, produto:"Farelo de Soja", origem:"RS - Passo Fundo", porto:"Rio Grande (RS)", destino:"Países Baixos", modal:"Cabotagem", volume:22000, operador:"Cargill", tempo:45, status:"Entregue", custo:726000},
+    {id:14, produto:"Farelo de Soja", origem:"MT - Sorriso", porto:"Santos (SP)", destino:"União Europeia", modal:"Rodoviário", volume:28000, operador:"Bunge", tempo:48, status:"Em Alto-Mar", custo:924000},
+    {id:15, produto:"Farelo de Soja", origem:"MS - Maracaju", porto:"Paranaguá (PR)", destino:"Turquia", modal:"Rodoviário", volume:20000, operador:"Louis Dreyfus", tempo:52, status:"Atracando", custo:700000},
+
+    // ALGODÃO BA → SANTOS/ITAQUI → TURQUIA/CHINA
+    {id:16, produto:"Algodão em Pluma", origem:"BA - LEM (MATOPIBA)", porto:"Itaqui (MA)", destino:"Turquia", modal:"Ferroviário", volume:15000, operador:"Amaggi", tempo:42, status:"Entregue", custo:600000},
+    {id:17, produto:"Algodão em Pluma", origem:"BA - LEM (MATOPIBA)", porto:"Santos (SP)", destino:"China", modal:"Rodoviário", volume:18000, operador:"Louis Dreyfus", tempo:58, status:"Em Alto-Mar", custo:756000},
+    {id:18, produto:"Algodão em Pluma", origem:"MT - Lucas do Rio Verde", porto:"Santos (SP)", destino:"Bangladesh", modal:"Rodoviário", volume:12000, operador:"Bunge", tempo:62, status:"Retido Alfândega", custo:540000},
+
+    // CAFÉ MG/SP → SANTOS → UE/EUA
+    {id:19, produto:"Café Arábica", origem:"MG - Patrocínio", porto:"Santos (SP)", destino:"Países Baixos", modal:"Rodoviário", volume:8000, operador:"MSC", tempo:28, status:"Entregue", custo:400000},
+    {id:20, produto:"Café Arábica", origem:"SP - Ribeirão Preto", porto:"Santos (SP)", destino:"Estados Unidos", modal:"Rodoviário", volume:6500, operador:"Maersk", tempo:25, status:"Entregue", custo:325000},
+    {id:21, produto:"Café Arábica", origem:"MG - Patrocínio", porto:"Santos (SP)", destino:"Japão", modal:"Rodoviário", volume:5000, operador:"CMA CGM", tempo:45, status:"Em Alto-Mar", custo:275000},
+
+    // CARNE BOVINA → CHINA/UE/EUA
+    {id:22, produto:"Carne Bovina", origem:"MT - Sinop", porto:"Santos (SP)", destino:"China", modal:"Rodoviário", volume:3500, operador:"JBS Logistics", tempo:38, status:"Entregue", custo:385000},
+    {id:23, produto:"Carne Bovina", origem:"GO - Rio Verde", porto:"Santos (SP)", destino:"Estados Unidos", modal:"Rodoviário", volume:2800, operador:"JBS Logistics", tempo:32, status:"Entregue", custo:308000},
+    {id:24, produto:"Carne Bovina", origem:"MS - Dourados", porto:"Paranaguá (PR)", destino:"União Europeia", modal:"Rodoviário", volume:2200, operador:"JBS Logistics", tempo:40, status:"Em Alto-Mar", custo:264000},
+
+    // SUCO DE LARANJA SP → ROTTERDAM
+    {id:25, produto:"Suco de Laranja", origem:"SP - Ribeirão Preto", porto:"Santos (SP)", destino:"Países Baixos", modal:"Rodoviário", volume:12000, operador:"Cargill", tempo:22, status:"Entregue", custo:480000},
+    {id:26, produto:"Suco de Laranja", origem:"SP - Ribeirão Preto", porto:"Santos (SP)", destino:"Estados Unidos", modal:"Rodoviário", volume:8000, operador:"Louis Dreyfus", tempo:28, status:"Em Alto-Mar", custo:320000},
+
+    // CASOS PROBLEMÁTICOS (gargalos reais)
+    {id:27, produto:"Soja em Grão", origem:"MT - Sorriso", porto:"Santos (SP)", destino:"China", modal:"Rodoviário", volume:40000, operador:"Bunge", tempo:78, status:"Atrasado", custo:1800000},
+    {id:28, produto:"Milho", origem:"MS - Dourados", porto:"Paranaguá (PR)", destino:"Irã", modal:"Rodoviário", volume:32000, operador:"Cargill", tempo:85, status:"Atrasado", custo:1280000},
+    {id:29, produto:"Soja em Grão", origem:"MT - Sinop", porto:"Santarém (PA)", destino:"China", modal:"Hidroviário", volume:45000, operador:"Amaggi", tempo:55, status:"Retido Alfândega", custo:1350000},
+    {id:30, produto:"Milho", origem:"PR - Cascavel", porto:"Paranaguá (PR)", destino:"Egito", modal:"Rodoviário", volume:28000, operador:"Louis Dreyfus", tempo:72, status:"Atrasado", custo:1120000}
+  ];
+
+  return embarques.map(e => ({
+    ...e,
+    data: new Date(2026, 5, 1 + (e.id % 25)).toISOString().split('T')[0],
+    custoPorTonelada: +(e.custo / e.volume).toFixed(2)
+  }));
+}
+
+/* =========================================================
+   ESTADO GLOBAL
+========================================================= */
+let embarques = loadShipments() || gerarDadosIniciais();
+if (!loadShipments()) saveShipments(embarques);
+
+/* =========================================================
+   UTILITÁRIOS
+========================================================= */
+const fmtNum = v => v.toLocaleString('pt-BR');
+const fmtMilT = v => (v/1000).toFixed(1).replace('.',',') + ' mil t';
+const fmtUSD = v => 'US$ ' + v.toLocaleString('pt-BR',{minimumFractionDigits:0, maximumFractionDigits:0});
+const fmtBi = v => 'US$ ' + (v/1e9).toFixed(2).replace('.',',') + ' bi';
+const fmtMi = v => 'US$ ' + (v/1e6).toFixed(2).replace('.',',') + ' Mi';
+
+function showToast(msg, cor='var(--sucesso)') {
+  const t = document.createElement('div');
+  t.className = 'toast';
+  t.style.background = cor;
+  t.textContent = msg;
+  document.body.appendChild(t);
+  setTimeout(()=>t.remove(), 3000);
+}
+
+/* =========================================================
+   NAVEGAÇÃO SPA
+========================================================= */
+document.querySelectorAll('.nav-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+    document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById(btn.dataset.page).classList.add('active');
+    renderAll();
+  });
+});
+
+/* =========================================================
+   POPULAR SELECTS
+========================================================= */
+function popularSelects() {
+  const sel = (id, arr) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    arr.forEach(v => el.innerHTML += `<option value="${v}">${v}</option>`);
+  };
+  sel('produto', PRODUTOS);
+  sel('origem', ORIGENS);
+  sel('porto', PORTOS);
+  sel('destino', DESTINOS);
+  sel('filtro-status', STATUS);
+  sel('filtro-modal', MODAIS);
+  sel('filtro-produto', PRODUTOS);
+}
+
+/* =========================================================
+   FORMULÁRIO
+========================================================= */
+document.getElementById('form-embarque').addEventListener('submit', e => {
+  e.preventDefault();
+  const volume = parseFloat(document.getElementById('volume').value);
+  const custo = parseFloat(document.getElementById('custo').value);
+  const novo = {
+    id: embarques.length ? Math.max(...embarques.map(x=>x.id)) + 1 : 1,
+    data: new Date().toISOString().split('T')[0],
+    produto: document.getElementById('produto').value,
+    origem: document.getElementById('origem').value,
+    porto: document.getElementById('porto').value,
+    destino: document.getElementById('destino').value,
+    modal: document.getElementById('modal').value,
+    volume: volume,
+    operador: document.getElementById('operador').value,
+    tempo: parseInt(document.getElementById('tempo').value),
+    status: document.getElementById('status').value,
+    custo: custo,
+    custoPorTonelada: +(custo/volume).toFixed(2)
+  };
+  embarques.push(novo);
+  saveShipments(embarques);
+  showToast('✅ Embarque registrado na cadeia!');
+  e.target.reset();
+  renderAll();
+});
+
+function excluirEmbarque(id) {
+  if (!confirm('Cancelar este embarque?')) return;
+  embarques = embarques.filter(e => e.id !== id);
+  saveShipments(embarques);
+  showToast('🗑️ Embarque removido', 'var(--perigo)');
+  renderAll();
+}
+
+function resetarDados() {
+  if (!confirm('Restaurar dados da safra 2025/26?')) return;
+  embarques = gerarDadosIniciais();
+  saveShipments(embarques);
+  showToast('🔄 Dados restaurados');
+  renderAll();
+}
+
+/* =========================================================
+   KPIs
+========================================================= */
+function renderKPIs() {
+  const vol = embarques.reduce((s,e)=>s+e.volume,0);
+  const receita = embarques.reduce((s,e)=>s+e.custo*3.5,0); // múltiplo FOB
+  const ativos = embarques.filter(e => ['Em Trânsito Interno','Atracando','Embarcado','Em Alto-Mar'].includes(e.status)).length;
+  const tempoMedio = embarques.reduce((s,e)=>s+e.tempo,0) / embarques.length;
+  const gargalos = embarques.filter(e => e.status==='Atrasado' || e.status==='Retido Alfândega').length;
+  const custoMedio = embarques.reduce((s,e)=>s+e.custoPorTonelada,0) / embarques.length;
+
+  document.getElementById('kpi-volume').textContent = fmtMilT(vol);
+  document.getElementById('kpi-receita').textContent = fmtBi(receita);
+  document.getElementById('kpi-ativos').textContent = ativos;
+  document.getElementById('kpi-tempo').textContent = tempoMedio.toFixed(1) + ' dias';
+  document.getElementById('kpi-gargalos').textContent = gargalos;
+  document.getElementById('kpi-custo').textContent = 'US$ ' + custoMedio.toFixed(0) + '/t';
+}
+
+/* =========================================================
+   FLUXO SANKEY (Origem → Porto → Destino)
+========================================================= */
+function renderFluxo() {
+  const porOrigem = {};
+  ORIGENS.forEach(o => porOrigem[o] = 0);
+  embarques.forEach(e => porOrigem[e.origem] = (porOrigem[e.origem]||0) + e.volume);
+  const topOrigens = Object.entries(porOrigem).sort((a,b)=>b[1]-a[1]).slice(0,6);
+  document.getElementById('fluxo-origens').innerHTML = topOrigens.map(([n,v]) =>
+    `<div class="fluxo-item"><span>${n}</span><span class="vol">${fmtMilT(v)}</span></div>`
+  ).join('');
+
+  const porPorto = {};
+  PORTOS.forEach(p => porPorto[p] = 0);
+  embarques.forEach(e => porPorto[e.porto] = (porPorto[e.porto]||0) + e.volume);
+  const topPortos = Object.entries(porPorto).sort((a,b)=>b[1]-a[1]);
+  document.getElementById('fluxo-portos').innerHTML = topPortos.map(([n,v]) =>
+    `<div class="fluxo-item"><span>${n}</span><span class="vol">${fmtMilT(v)}</span></div>`
+  ).join('');
+
+  const porDest = {};
+  DESTINOS.forEach(d => porDest[d] = 0);
+  embarques.forEach(e => porDest[e.destino] = (porDest[e.destino]||0) + e.volume);
+  const topDest = Object.entries(porDest).sort((a,b)=>b[1]-a[1]).slice(0,6);
+  document.getElementById('fluxo-destinos').innerHTML = topDest.map(([n,v]) =>
+    `<div class="fluxo-item"><span>${n}</span><span class="vol">${fmtMilT(v)}</span></div>`
+  ).join('');
+}
+
+/* =========================================================
+   GRÁFICOS CANVAS
+========================================================= */
+const PALETA = ['#0c2340','#1e3a8a','#0ea5e9','#d4a574','#fbbf24','#059669','#dc2626','#7c3aed','#db2777','#0891b2','#65a30d','#ea580c'];
+
+function limparCanvas(id) {
+  const c = document.getElementById(id);
+  c.getContext('2d').clearRect(0,0,c.width,c.height);
+  return c;
+}
+
+function desenharRosca(id, dados) {
+  const c = limparCanvas(id);
+  const ctx = c.getContext('2d');
+  const w = c.width, h = c.height;
+  const total = dados.reduce((s,d)=>s+d.valor,0);
+  if (total === 0) return;
+  const cx = w/2 - 70, cy = h/2, raio = Math.min(w,h)/2 - 30;
+  let ang = -Math.PI/2;
+  dados.forEach((d,i) => {
+    const fatia = (d.valor/total) * Math.PI*2;
+    ctx.beginPath();
+    ctx.moveTo(cx,cy);
+    ctx.arc(cx,cy,raio,ang,ang+fatia);
+    ctx.closePath();
+    ctx.fillStyle = PALETA[i % PALETA.length];
+    ctx.fill();
+    ang += fatia;
+  });
+  ctx.beginPath();
+  ctx.arc(cx,cy,raio*0.55,0,Math.PI*2);
+  ctx.fillStyle = '#fff';
+  ctx.fill();
+  ctx.fillStyle = '#0c2340';
+  ctx.font = 'bold 13px Segoe UI';
+  ctx.textAlign = 'center';
+  ctx.fillText('TOTAL', cx, cy-5);
+  ctx.font = 'bold 11px Segoe UI';
+  ctx.fillText(fmtMilT(total), cx, cy+12);
+
+  let ly = 20;
+  ctx.textAlign = 'left';
+  dados.forEach((d,i) => {
+    ctx.fillStyle = PALETA[i % PALETA.length];
+    ctx.fillRect(w-155, ly, 12, 12);
+    ctx.fillStyle = '#1e293b';
+    ctx.font = '11px Segoe UI';
+    const pct = ((d.valor/total)*100).toFixed(1);
+    ctx.fillText(`${d.nome} (${pct}%)`, w-137, ly+10);
+    ly += 20;
+  });
+}
+
+function desenharBarrasH(id, dados, labelDireita) {
+  const c = limparCanvas(id);
+  const ctx = c.getContext('2d');
+  const w = c.width, h = c.height;
+  if (!dados.length) return;
+  const max = Math.max(...dados.map(d=>d.valor));
+  const m = {l:140, r:90, t:10, b:10};
+  const areaW = w - m.l - m.r;
+  const areaH = h - m.t - m.b;
+  const barH = Math.min(24, (areaH / dados.length) - 5);
+
+  dados.forEach((d,i) => {
+    const y = m.t + i * (areaH/dados.length) + (areaH/dados.length - barH)/2;
+    const barW = (d.valor/max) * areaW;
+    const grad = ctx.createLinearGradient(m.l,0,m.l+barW,0);
+    grad.addColorStop(0, PALETA[i % PALETA.length]);
+    grad.addColorStop(1, '#0ea5e9');
+    ctx.fillStyle = grad;
+    ctx.fillRect(m.l, y, barW, barH);
+    ctx.fillStyle = '#1e293b';
+    ctx.font = '11px Segoe UI';
+    ctx.textAlign = 'right';
+    ctx.fillText(d.nome, m.l-8, y+barH/2+4);
+    ctx.textAlign = 'left';
+    ctx.fillStyle = '#0c2340';
+    ctx.font = 'bold 10px Segoe UI';
+    ctx.fillText(labelDireita ? labelDireita(d.valor) : d.valor, m.l+barW+5, y+barH/2+4);
+  });
+}
+
+function desenharBarrasV(id, dados, labelTopo) {
+  const c = limparCanvas(id);
+  const ctx = c.getContext('2d');
+  const w = c.width, h = c.height;
+  if (!dados.length) return;
+  const max = Math.max(...dados.map(d=>d.valor));
+  const m = {l:50, r:20, t:25, b:80};
+  const areaW = w - m.l - m.r;
+  const areaH = h - m.t - m.b;
+  const gap = areaW / dados.length;
+  const barW = gap * 0.65;
+
+  dados.forEach((d,i) => {
+    const x = m.l + i*gap + (gap-barW)/2;
+    const barH = (d.valor/max) * areaH;
+    const y = m.t + areaH - barH;
+    const grad = ctx.createLinearGradient(0,y,0,y+barH);
+    grad.addColorStop(0, PALETA[i % PALETA.length]);
+    grad.addColorStop(1, '#0c2340');
+    ctx.fillStyle = grad;
+    ctx.fillRect(x, y, barW, barH);
+    ctx.fillStyle = '#0c2340';
+    ctx.font = 'bold 10px Segoe UI';
+    ctx.textAlign = 'center';
+    ctx.fillText(labelTopo ? labelTopo(d.valor) : d.valor, x+barW/2, y-5);
+    ctx.save();
+    ctx.translate(x+barW/2, m.t+areaH+10);
+    ctx.rotate(-Math.PI/5);
+    ctx.fillStyle = '#1e293b';
+    ctx.font = '10px Segoe UI';
+    ctx.textAlign = 'right';
+    ctx.fillText(d.nome, 0, 0);
+    ctx.restore();
+  });
+}
+
+/* =========================================================
+   RENDER GRÁFICOS - VISÃO GLOBAL
+========================================================= */
+function renderGraficosGlobal() {
+  // Modal share
+  const modais = MODAIS.map(m => ({
+    nome: m,
+    valor: embarques.filter(e=>e.modal===m).reduce((s,e)=>s+e.volume,0)
+  })).filter(d=>d.valor>0);
+  desenharRosca('chart-modais', modais);
+
+  // Produtos
+  const produtos = PRODUTOS.map(p => ({
+    nome: p,
+    valor: embarques.filter(e=>e.produto===p).reduce((s,e)=>s+e.volume,0)
+  })).filter(d=>d.valor>0).sort((a,b)=>b.valor-a.valor);
+  desenharBarrasH('chart-produtos', produtos, fmtMilT);
+
+  // Portos
+  const portos = PORTOS.map(p => ({
+    nome: p.split(' ')[0],
+    valor: embarques.filter(e=>e.porto.includes(p.split(' ')[0])).reduce((s,e)=>s+e.volume,0)
+  })).filter(d=>d.valor>0).sort((a,b)=>b.valor-a.valor);
+  desenharBarrasH('chart-portos', portos, fmtMilT);
+
+  // Destinos
+  const destinos = DESTINOS.map(d => ({
+    nome: d,
+    valor: embarques.filter(e=>e.destino===d).reduce((s,e)=>s+e.volume,0)
+  })).filter(d=>d.valor>0).sort((a,b)=>b.valor-a.valor).slice(0,8);
+  desenharRosca('chart-destinos', destinos);
+}
+
+/* =========================================================
+   TABELA DE EMBARQUES
+========================================================= */
+function badgeStatus(s) {
+  const map = {
+    'Em Armazém':'badge-armazem','Em Trânsito Interno':'badge-transito',
+    'Atracando':'badge-atracando','Embarcado':'badge-embarcado',
+    'Em Alto-Mar':'badge-alto-mar','Entregue':'badge-entregue',
+    'Retido Alfândega':'badge-alfandega','Atrasado':'badge-atrasado'
+  };
+  return `<span class="badge ${map[s]||''}">${s}</span>`;
+}
+function badgeModal(m) {
+  const map = {'Rodoviário':'modal-rodo','Ferroviário':'modal-ferro','Hidroviário':'modal-hidro','Cabotagem':'modal-cabot'};
+  const ic = {'Rodoviário':'🚛','Ferroviário':'🚂','Hidroviário':'🚢','Cabotagem':'⛴️'};
+  return `<span class="modal-badge ${map[m]||''}">${ic[m]||''} ${m}</span>`;
+}
+
+function renderTabelaEmbarques() {
+  const fs = document.getElementById('filtro-status').value;
+  const fm = document.getElementById('filtro-modal').value;
+  const fp = document.getElementById('filtro-produto').value;
+  let lista = embarques;
+  if (fs) lista = lista.filter(e=>e.status===fs);
+  if (fm) lista = lista.filter(e=>e.modal===fm);
+  if (fp) lista = lista.filter(e=>e.produto===fp);
+
+  const tbody = document.getElementById('tabela-embarques');
+  tbody.innerHTML = '';
+  lista.forEach(e => {
+    tbody.innerHTML += `
+      <tr>
+        <td><strong>#${String(e.id).padStart(4,'0')}</strong></td>
+        <td>${e.produto}</td>
+        <td style="font-size:0.78rem;">${e.origem.split(' - ')[1]||e.origem} → ${e.porto.split(' ')[0]} → ${e.destino}</td>
+        <td>${badgeModal(e.modal)}</td>
+        <td><strong>${fmtNum(e.volume)} t</strong></td>
+        <td style="font-size:0.8rem;">${e.operador}</td>
+        <td>${e.tempo}d</td>
+        <td style="color:var(--azul-profundo); font-weight:600;">US$ ${e.custoPorTonelada}</td>
+        <td>${badgeStatus(e.status)}</td>
+        <td><button class="btn btn-danger btn-sm" onclick="excluirEmbarque(${e.id})">🗑️</button></td>
+      </tr>`;
+  });
+}
+
+document.getElementById('filtro-status').addEventListener('change', renderTabelaEmbarques);
+document.getElementById('filtro-modal').addEventListener('change', renderTabelaEmbarques);
+document.getElementById('filtro-produto').addEventListener('change', renderTabelaEmbarques);
+
+/* =========================================================
+   ROTAS
+========================================================= */
+function renderRotas() {
+  const rotas = {};
+  embarques.forEach(e => {
+    const chave = `${e.origem.split(' - ')[1]||e.origem} → ${e.porto.split(' ')[0]} → ${e.destino}`;
+    if (!rotas[chave]) rotas[chave] = {nome:chave, volume:0, tempo:0, qtd:0};
+    rotas[chave].volume += e.volume;
+    rotas[chave].tempo += e.tempo;
+    rotas[chave].qtd++;
+  });
+  const topRotas = Object.values(rotas).sort((a,b)=>b.volume-a.volume).slice(0,10);
+  desenharBarrasH('chart-rotas', topRotas, fmtMilT);
+
+  // Origens
+  const origMap = {};
+  embarques.forEach(e => {
+    const o = e.origem.split(' - ')[0];
+    origMap[o] = (origMap[o]||0) + e.volume;
+  });
+  const origens = Object.entries(origMap).map(([n,v])=>({nome:n,valor:v})).sort((a,b)=>b.valor-a.valor);
+  desenharRosca('chart-origens', origens);
+
+  // Tempo médio por rota
+  const tempoRotas = Object.values(rotas).map(r => ({
+    nome: r.nome.split(' → ')[0] + ' → ' + r.nome.split(' → ')[1],
+    valor: +(r.tempo/r.qtd).toFixed(1)
+  })).sort((a,b)=>b.valor-a.valor).slice(0,8);
+  desenharBarrasH('chart-tempo-rota', tempoRotas, v => v + ' dias');
+}
+
+/* =========================================================
+   MODAIS & PORTOS
+========================================================= */
+function renderModais() {
+  // Share modal
+  const modais = MODAIS.map(m => ({
+    nome: m,
+    valor: embarques.filter(e=>e.modal===m).reduce((s,e)=>s+e.volume,0)
+  })).filter(d=>d.valor>0);
+  desenharRosca('chart-modal-share', modais);
+
+  // Custo por modal
+  const custoModal = MODAIS.map(m => {
+    const emb = embarques.filter(e=>e.modal===m);
+    const custoMedio = emb.length ? emb.reduce((s,e)=>s+e.custoPorTonelada,0)/emb.length : 0;
+    return {nome:m, valor:+custoMedio.toFixed(0)};
+  }).filter(d=>d.valor>0);
+  desenharBarrasV('chart-custo-modal', custoModal, v => 'US$ ' + v);
+
+  // Portos full
+  const portos = PORTOS.map(p => ({
+    nome: p.split(' ')[0],
+    valor: embarques.filter(e=>e.porto.includes(p.split(' ')[0])).reduce((s,e)=>s+e.volume,0)
+  })).filter(d=>d.valor>0).sort((a,b)=>b.valor-a.valor);
+  desenharBarrasV('chart-portos-full', portos, fmtMilT);
+}
+
+/* =========================================================
+   GARGALOS
+========================================================= */
+const GARGALOS_DATA = [
+  {id:1, titulo:"Rodovia BR-163 (MT-PA)", tipo:"Infraestrutura", desc:"Pavimentação irregular e filas de até 100km na safra. Perda de 2-3 dias por viagem.", impacto:12.5, embarquesAfetados:8, critico:true},
+  {id:2, titulo:"Porto de Santos - Congestionamento", tipo:"Portuário", desc:"Calado limitado e berços insuficientes. Navios aguardam até 15 dias para atracar.", impacto:18.3, embarquesAfetados:12, critico:true},
+  {id:3, titulo:"Ferrovia Norte-Sul - Gargalo", tipo:"Ferroviário", desc:"Trechos não integrados entre TO e GO limitam expansão do modal ferroviário.", impacto:8.7, embarquesAfetados:5, critico:false},
+  {id:4, titulo:"Retenção Alfandegária - China", tipo:"Regulatório", desc:"Inspeções fitossanitárias rigorosas retêm embarques de soja por até 20 dias.", impacto:6.2, embarquesAfetados:4, critico:false},
+  {id:5, titulo:"Hidrovia Tapajós - Assoreamento", tipo:"Hidroviário", desc:"Período de seca reduz calado em 40%, limitando capacidade das barcaças.", impacto:5.8, embarquesAfetados:3, critico:false},
+  {id:6, titulo:"Falta de Armazenagem no Interior", tipo:"Estrutural", desc:"Capacidade estática insuficiente força escoamento imediato, pressionando fretes.", impacto:9.4, embarquesAfetados:6, critico:true}
+];
+
+function renderGargalos() {
+  const atrasados = embarques.filter(e=>e.status==='Atrasado');
+  const retidos = embarques.filter(e=>e.status==='Retido Alfândega');
+  const alerta = document.getElementById('alertas-gargalos');
+  alerta.innerHTML = '';
+  if (atrasados.length) {
+    alerta.innerHTML += `<div class="alerta-box critico"><span class="icone">🚨</span><div><strong>${atrasados.length} embarques ATRASADOS</strong> na cadeia · Volume afetado: ${fmtMilT(atrasados.reduce((s,e)=>s+e.volume,0))} · Custo adicional estimado: ${fmtMi(atrasados.reduce((s,e)=>s+e.custo*0.15,0))}</div></div>`;
+  }
+  if (retidos.length) {
+    alerta.innerHTML += `<div class="alerta-box"><span class="icone">🛃</span><div><strong>${retidos.length} embarques RETIDOS em alfândega</strong> · Revisar documentação fitossanitária</div></div>`;
+  }
+
+  // Gráfico ocorrências
+  const ocorrencias = [
+    {nome:"Atrasos Logísticos", valor:atrasados.length},
+    {nome:"Retenção Alfândega", valor:retidos.length},
+    {nome:"Gargalos Infra", valor:GARGALOS_DATA.filter(g=>g.tipo==='Infraestrutura'||g.tipo==='Portuário').length},
+    {nome:"Gargalos Modais", valor:GARGALOS_DATA.filter(g=>g.tipo==='Ferroviário'||g.tipo==='Hidroviário').length}
+  ];
+  desenharBarrasV('chart-gargalos', ocorrencias);
+
+  // Impacto financeiro
+  const impacto = GARGALOS_DATA.map(g => ({nome:g.titulo.split(' - ')[0], valor:g.impacto})).sort((a,b)=>b.valor-a.valor);
+  desenharBarrasH('chart-impacto', impacto, v => 'US$ ' + v + ' Mi');
+
+  // Lista
+  const lista = document.getElementById('lista-gargalos');
+  lista.innerHTML = GARGALOS_DATA.map(g => `
+    <div class="gargalo-card ${g.critico?'critico':''}">
+      <div class="titulo">
+        <span>${g.critico?'🔥':'⚠️'} ${g.titulo}</span>
+        <span class="badge ${g.critico?'badge-atrasado':'badge-atracando'}">${g.tipo}</span>
+      </div>
+      <div class="desc">${g.desc}</div>
+      <div class="metrica"><span>Impacto Financeiro</span><strong style="color:var(--perigo);">US$ ${g.impacto} Mi</strong></div>
+      <div class="metrica"><span>Embarques Afetados</span><strong>${g.embarquesAfetados}</strong></div>
+      <div class="metrica"><span>Severidade</span><strong>${g.critico?'🔴 CRÍTICA':'🟡 MODERADA'}</strong></div>
+    </div>
+  `).join('');
+}
+
+/* =========================================================
+   RENDER GERAL
+========================================================= */
+function renderAll() {
+  renderKPIs();
+  renderFluxo();
+  renderGraficosGlobal();
+  renderTabelaEmbarques();
+  renderRotas();
+  renderModais();
+  renderGargalos();
+}
+
+/* =========================================================
+   INIT
+========================================================= */
+popularSelects();
+renderAll();
+</script>
+
+</body>
+</html>
