@@ -14,7 +14,7 @@
     letter-spacing: -0.01em;
   }
 
-  /* HEADER — estilo Apple: branco translúcido com blur */
+  /* HEADER */
   header {
     background: rgba(255, 255, 255, 0.72);
     backdrop-filter: saturate(180%) blur(20px);
@@ -88,7 +88,6 @@
     margin-bottom: 32px;
   }
 
-  /* KPIs — estilo Apple com gradientes sutis */
   .kpis {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
@@ -133,14 +132,7 @@
     margin-top: 8px;
     font-weight: 400;
   }
-  .kpi-card .icone {
-    position: absolute;
-    top: 20px; right: 22px;
-    width: 28px; height: 28px;
-    opacity: 0.5;
-  }
 
-  /* GRID DE GRÁFICOS */
   .charts-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -182,7 +174,6 @@
   }
   canvas { max-width: 100%; display: block; }
 
-  /* FLUXO SANKEY */
   .fluxo-card {
     background: #ffffff;
     padding: 28px;
@@ -251,7 +242,6 @@
   }
   .fluxo-seta svg { width: 18px; height: 18px; }
 
-  /* FORMULÁRIO — estilo Apple */
   .form-card {
     background: #ffffff;
     padding: 32px;
@@ -279,7 +269,7 @@
     color: #1d1d1f;
     font-size: 13px;
   }
-  input, select {
+  input, select, textarea {
     padding: 10px 12px;
     border: 1px solid rgba(0,0,0,0.12);
     border-radius: 8px;
@@ -289,12 +279,12 @@
     transition: all 0.15s ease;
     font-family: inherit;
   }
-  input:focus, select:focus {
+  input:focus, select:focus, textarea:focus {
     outline: none;
     border-color: #0071e3;
     box-shadow: 0 0 0 3px rgba(0,113,227,0.15);
   }
-  input::placeholder { color: #c7c7cc; }
+  input::placeholder, textarea::placeholder { color: #c7c7cc; }
 
   .btn {
     background: #0071e3;
@@ -313,6 +303,7 @@
   }
   .btn:hover { background: #0077ed; }
   .btn:active { transform: scale(0.98); }
+  .btn:disabled { opacity: 0.5; cursor: not-allowed; }
   .btn-secondary {
     background: rgba(0,0,0,0.05);
     color: #1d1d1f;
@@ -335,7 +326,6 @@
   .btn-warning:hover { background: #ffa31a; }
   .btn-sm { padding: 6px 12px; font-size: 12px; }
 
-  /* TABELA — estilo Apple */
   .table-container {
     background: #ffffff;
     border-radius: 16px;
@@ -437,10 +427,8 @@
     border-color: rgba(255,59,48,0.2);
     color: #8a1a1a;
   }
-  .alerta-box .icone { font-size: 16px; line-height: 1.4; }
   .alerta-box strong { font-weight: 600; }
 
-  /* GARGALOS */
   .gargalos-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
@@ -510,9 +498,6 @@
   }
   @keyframes slideIn { from {transform: translateX(400px); opacity:0;} to {transform: translateX(0); opacity:1;} }
 
-  /* ===== NOVAS FUNCIONALIDADES ===== */
-
-  /* MAPA DE ROTAS */
   .mapa-rotas {
     background: #ffffff;
     padding: 28px;
@@ -559,7 +544,6 @@
     border-radius: 50%;
   }
 
-  /* COMPARADOR DE ROTAS */
   .comparador {
     background: #ffffff;
     padding: 28px;
@@ -627,7 +611,6 @@
     font-variant-numeric: tabular-nums;
   }
 
-  /* CARDS DE PORTOS */
   .portos-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
@@ -656,9 +639,6 @@
     font-weight: 600;
     color: #1d1d1f;
     margin-bottom: 4px;
-    display: flex;
-    align-items: center;
-    gap: 8px;
   }
   .porto-card .porto-estado {
     font-size: 11px;
@@ -715,7 +695,6 @@
     transition: width 0.6s ease;
   }
 
-  /* SIMULADOR DE MODAL */
   .simulador {
     background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
     padding: 28px;
@@ -798,7 +777,6 @@
     font-weight: 600;
   }
 
-  /* TIMELINE DE EVENTOS */
   .timeline {
     background: #ffffff;
     padding: 28px;
@@ -865,7 +843,6 @@
     font-weight: 500;
   }
 
-  /* FILTROS AVANÇADOS */
   .filtros-avancados {
     background: #ffffff;
     padding: 20px 24px;
@@ -901,6 +878,419 @@
     min-width: 140px;
   }
 
+  /* ===== CHATBOT IA - ESTILO APPLE ===== */
+  .chatbot-fab {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    width: 60px;
+    height: 60px;
+    border-radius: 30px;
+    background: linear-gradient(135deg, #0071e3 0%, #5ac8fa 100%);
+    color: white;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 8px 24px rgba(0,113,227,0.3), 0 2px 8px rgba(0,0,0,0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 999;
+  }
+  .chatbot-fab:hover {
+    transform: scale(1.08);
+    box-shadow: 0 12px 32px rgba(0,113,227,0.4), 0 4px 12px rgba(0,0,0,0.15);
+  }
+  .chatbot-fab:active { transform: scale(0.95); }
+  .chatbot-fab svg { width: 28px; height: 28px; }
+  .chatbot-fab .badge-notificacao {
+    position: absolute;
+    top: -4px;
+    right: -4px;
+    background: #ff3b30;
+    color: white;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 10px;
+    border: 2px solid white;
+    animation: pulse 2s infinite;
+  }
+
+  .chatbot-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0,0,0,0.3);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    z-index: 1000;
+    display: none;
+    animation: fadeIn 0.2s ease;
+  }
+  .chatbot-overlay.ativo { display: block; }
+
+  .chatbot-container {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    width: 440px;
+    max-width: calc(100vw - 48px);
+    height: 680px;
+    max-height: calc(100vh - 48px);
+    background: #ffffff;
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.2), 0 8px 24px rgba(0,0,0,0.1);
+    display: none;
+    flex-direction: column;
+    overflow: hidden;
+    z-index: 1001;
+    animation: slideUp 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .chatbot-container.ativo { display: flex; }
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(20px) scale(0.95); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  .chatbot-header {
+    background: linear-gradient(135deg, #1d1d1f 0%, #2c2c2e 100%);
+    color: white;
+    padding: 16px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+  .chatbot-header-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .chatbot-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 20px;
+    background: linear-gradient(135deg, #0071e3 0%, #5ac8fa 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+  .chatbot-avatar svg { width: 22px; height: 22px; }
+  .chatbot-avatar .status-dot {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 10px;
+    height: 10px;
+    border-radius: 5px;
+    background: #34c759;
+    border: 2px solid #1d1d1f;
+  }
+  .chatbot-header-text h3 {
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 2px;
+  }
+  .chatbot-header-text p {
+    font-size: 11px;
+    color: rgba(255,255,255,0.7);
+  }
+  .chatbot-header-actions {
+    display: flex;
+    gap: 8px;
+  }
+  .chatbot-header-actions button {
+    background: rgba(255,255,255,0.1);
+    border: none;
+    color: white;
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+  }
+  .chatbot-header-actions button:hover {
+    background: rgba(255,255,255,0.2);
+  }
+  .chatbot-header-actions svg { width: 16px; height: 16px; }
+
+  .chatbot-messages {
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px;
+    background: #f5f5f7;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .chatbot-messages::-webkit-scrollbar { width: 6px; }
+  .chatbot-messages::-webkit-scrollbar-track { background: transparent; }
+  .chatbot-messages::-webkit-scrollbar-thumb { background: rgba(0,0,0,0.15); border-radius: 3px; }
+
+  .chat-message {
+    display: flex;
+    gap: 10px;
+    animation: messageIn 0.3s ease;
+  }
+  @keyframes messageIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .chat-message.user { flex-direction: row-reverse; }
+  .chat-message-avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 16px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .chat-message.assistant .chat-message-avatar {
+    background: linear-gradient(135deg, #0071e3 0%, #5ac8fa 100%);
+    color: white;
+  }
+  .chat-message.user .chat-message-avatar {
+    background: #8e8e93;
+    color: white;
+  }
+  .chat-message-content {
+    max-width: 75%;
+    padding: 12px 16px;
+    border-radius: 16px;
+    font-size: 14px;
+    line-height: 1.5;
+    word-wrap: break-word;
+  }
+  .chat-message.assistant .chat-message-content {
+    background: #ffffff;
+    color: #1d1d1f;
+    border-bottom-left-radius: 4px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+  }
+  .chat-message.user .chat-message-content {
+    background: #0071e3;
+    color: white;
+    border-bottom-right-radius: 4px;
+  }
+  .chat-message-content strong { font-weight: 600; }
+  .chat-message-content ul, .chat-message-content ol {
+    margin: 8px 0;
+    padding-left: 20px;
+  }
+  .chat-message-content li { margin: 4px 0; }
+  .chat-message-content code {
+    background: rgba(0,0,0,0.06);
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-family: 'SF Mono', Monaco, monospace;
+    font-size: 12px;
+  }
+  .chat-message-content pre {
+    background: #1d1d1f;
+    color: #f5f5f7;
+    padding: 12px;
+    border-radius: 8px;
+    overflow-x: auto;
+    margin: 8px 0;
+    font-family: 'SF Mono', Monaco, monospace;
+    font-size: 12px;
+  }
+
+  .chat-typing {
+    display: flex;
+    gap: 4px;
+    padding: 8px 0;
+  }
+  .chat-typing span {
+    width: 8px;
+    height: 8px;
+    border-radius: 4px;
+    background: #86868b;
+    animation: typing 1.4s infinite;
+  }
+  .chat-typing span:nth-child(2) { animation-delay: 0.2s; }
+  .chat-typing span:nth-child(3) { animation-delay: 0.4s; }
+  @keyframes typing {
+    0%, 60%, 100% { opacity: 0.3; transform: translateY(0); }
+    30% { opacity: 1; transform: translateY(-4px); }
+  }
+
+  .chat-suggestions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 8px;
+  }
+  .chat-suggestion {
+    background: rgba(0,113,227,0.08);
+    color: #0071e3;
+    padding: 6px 12px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    border: none;
+    transition: all 0.2s ease;
+  }
+  .chat-suggestion:hover {
+    background: rgba(0,113,227,0.15);
+  }
+
+  .chatbot-input-area {
+    padding: 16px 20px;
+    background: #ffffff;
+    border-top: 1px solid rgba(0,0,0,0.06);
+  }
+  .chatbot-input-wrapper {
+    display: flex;
+    gap: 8px;
+    align-items: flex-end;
+    background: #f5f5f7;
+    border-radius: 12px;
+    padding: 8px;
+    border: 1px solid rgba(0,0,0,0.06);
+    transition: all 0.2s ease;
+  }
+  .chatbot-input-wrapper:focus-within {
+    border-color: #0071e3;
+    background: #ffffff;
+    box-shadow: 0 0 0 3px rgba(0,113,227,0.1);
+  }
+  .chatbot-input-wrapper textarea {
+    flex: 1;
+    background: transparent;
+    border: none;
+    resize: none;
+    font-size: 14px;
+    font-family: inherit;
+    color: #1d1d1f;
+    outline: none;
+    padding: 6px 8px;
+    max-height: 120px;
+    line-height: 1.4;
+  }
+  .chatbot-input-wrapper textarea::placeholder { color: #86868b; }
+  .chatbot-send-btn {
+    background: #0071e3;
+    color: white;
+    border: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+    flex-shrink: 0;
+  }
+  .chatbot-send-btn:hover:not(:disabled) {
+    background: #0077ed;
+    transform: scale(1.05);
+  }
+  .chatbot-send-btn:disabled {
+    background: #c7c7cc;
+    cursor: not-allowed;
+  }
+  .chatbot-send-btn svg { width: 16px; height: 16px; }
+
+  .chatbot-footer {
+    padding: 8px 20px 12px;
+    background: #ffffff;
+    text-align: center;
+    font-size: 10px;
+    color: #86868b;
+  }
+
+  /* Modal de Configuração da API Key */
+  .config-modal {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0,0,0,0.4);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    z-index: 2000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    animation: fadeIn 0.2s ease;
+  }
+  .config-modal.ativo { display: flex; }
+  .config-modal-content {
+    background: #ffffff;
+    border-radius: 20px;
+    padding: 32px;
+    width: 480px;
+    max-width: calc(100vw - 40px);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+    animation: slideUp 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .config-modal-content h2 {
+    font-size: 24px;
+    font-weight: 600;
+    color: #1d1d1f;
+    margin-bottom: 8px;
+    letter-spacing: -0.02em;
+  }
+  .config-modal-content .subtitle {
+    font-size: 14px;
+    color: #86868b;
+    margin-bottom: 24px;
+  }
+  .config-modal-content .form-group {
+    margin-bottom: 16px;
+  }
+  .config-modal-content label {
+    font-size: 13px;
+    font-weight: 500;
+    color: #1d1d1f;
+    margin-bottom: 6px;
+    display: block;
+  }
+  .config-modal-content input, .config-modal-content select {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid rgba(0,0,0,0.12);
+    border-radius: 10px;
+    font-size: 14px;
+    background: #ffffff;
+    color: #1d1d1f;
+    font-family: inherit;
+  }
+  .config-modal-content input:focus, .config-modal-content select:focus {
+    outline: none;
+    border-color: #0071e3;
+    box-shadow: 0 0 0 3px rgba(0,113,227,0.15);
+  }
+  .config-modal-content .help-text {
+    font-size: 12px;
+    color: #86868b;
+    margin-top: 6px;
+    line-height: 1.5;
+  }
+  .config-modal-content .help-text a {
+    color: #0071e3;
+    text-decoration: none;
+    font-weight: 500;
+  }
+  .config-modal-content .help-text a:hover { text-decoration: underline; }
+  .config-modal-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 24px;
+    justify-content: flex-end;
+  }
+
   @media (max-width: 900px) {
     .charts-grid, .charts-grid.triple, .form-grid, .comparador-grid, .simulador-form, .resultado-grid { grid-template-columns: 1fr; }
     .form-group.span2 { grid-column: span 1; }
@@ -910,6 +1300,12 @@
     header { padding: 0 20px; }
     h2.section-title { font-size: 26px; }
     nav { overflow-x: auto; max-width: 100%; }
+    .chatbot-container {
+      width: calc(100vw - 24px);
+      height: calc(100vh - 24px);
+      right: 12px;
+      bottom: 12px;
+    }
   }
 </style>
 </head>
@@ -1152,13 +1548,11 @@
     <h2 class="section-title">Rotas estratégicas</h2>
     <p class="section-sub">Corredores de exportação mais utilizados</p>
 
-    <!-- MAPA VISUAL DE ROTAS -->
     <div class="mapa-rotas">
       <h3>Mapa de rotas ativas</h3>
       <p>Visualização dos corredores logísticos · Brasil → Mundo</p>
       <div class="mapa-svg">
         <svg id="svg-mapa" viewBox="0 0 1000 420" preserveAspectRatio="xMidYMid meet">
-          <!-- Grid de fundo -->
           <defs>
             <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
               <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(0,0,0,0.03)" stroke-width="1"/>
@@ -1176,49 +1570,31 @@
             </filter>
           </defs>
           <rect width="1000" height="420" fill="url(#grid)"/>
-          
-          <!-- Brasil (simplificado) -->
           <path d="M 150 180 Q 180 150 220 160 Q 260 170 280 200 Q 300 240 290 280 Q 280 320 250 340 Q 220 350 190 340 Q 160 320 150 280 Q 140 240 150 180 Z" 
                 fill="rgba(52,199,89,0.15)" stroke="#34c759" stroke-width="2"/>
           <text x="220" y="260" text-anchor="middle" fill="#248a3d" font-size="14" font-weight="600">BRASIL</text>
-          
-          <!-- Pontos de origem (interior) -->
           <circle cx="200" cy="220" r="5" fill="#ff9500" filter="url(#glow)"/>
           <text x="200" y="210" text-anchor="middle" fill="#48484a" font-size="9" font-weight="500">MT</text>
-          
           <circle cx="230" cy="280" r="5" fill="#ff9500" filter="url(#glow)"/>
           <text x="230" y="295" text-anchor="middle" fill="#48484a" font-size="9" font-weight="500">MS</text>
-          
           <circle cx="250" cy="240" r="5" fill="#ff9500" filter="url(#glow)"/>
           <text x="250" y="230" text-anchor="middle" fill="#48484a" font-size="9" font-weight="500">GO</text>
-          
           <circle cx="260" cy="310" r="5" fill="#ff9500" filter="url(#glow)"/>
           <text x="260" y="325" text-anchor="middle" fill="#48484a" font-size="9" font-weight="500">PR</text>
-          
-          <!-- Portos -->
           <circle cx="280" cy="300" r="6" fill="#0071e3" filter="url(#glow)"/>
           <text x="280" y="315" text-anchor="middle" fill="#0071e3" font-size="9" font-weight="600">Santos</text>
-          
           <circle cx="270" cy="320" r="6" fill="#0071e3" filter="url(#glow)"/>
           <text x="270" y="335" text-anchor="middle" fill="#0071e3" font-size="9" font-weight="600">Paranaguá</text>
-          
           <circle cx="220" cy="180" r="6" fill="#0071e3" filter="url(#glow)"/>
           <text x="220" y="170" text-anchor="middle" fill="#0071e3" font-size="9" font-weight="600">Itaqui</text>
-          
-          <!-- Destinos internacionais -->
           <circle cx="700" cy="150" r="7" fill="#af52de" filter="url(#glow)"/>
           <text x="700" y="140" text-anchor="middle" fill="#af52de" font-size="11" font-weight="600">CHINA</text>
-          
           <circle cx="550" cy="120" r="7" fill="#af52de" filter="url(#glow)"/>
           <text x="550" y="110" text-anchor="middle" fill="#af52de" font-size="11" font-weight="600">EUROPA</text>
-          
           <circle cx="450" cy="180" r="7" fill="#af52de" filter="url(#glow)"/>
           <text x="450" y="170" text-anchor="middle" fill="#af52de" font-size="11" font-weight="600">EUA</text>
-          
           <circle cx="800" cy="250" r="7" fill="#af52de" filter="url(#glow)"/>
           <text x="800" y="240" text-anchor="middle" fill="#af52de" font-size="11" font-weight="600">ÁSIA</text>
-          
-          <!-- Rotas animadas -->
           <path d="M 280 300 Q 450 200 700 150" stroke="url(#grad-rota)" stroke-width="2" fill="none" stroke-dasharray="5,5" opacity="0.6">
             <animate attributeName="stroke-dashoffset" from="0" to="-20" dur="2s" repeatCount="indefinite"/>
           </path>
@@ -1253,7 +1629,6 @@
       </div>
     </div>
 
-    <!-- COMPARADOR DE ROTAS -->
     <div class="comparador">
       <h3>Comparador de rotas</h3>
       <p>Selecione duas rotas para comparar desempenho</p>
@@ -1301,7 +1676,6 @@
       </div>
     </div>
 
-    <!-- SIMULADOR DE MODAL -->
     <div class="simulador">
       <h3>Simulador de modal</h3>
       <p>Descubra o modal mais eficiente para sua operação</p>
@@ -1339,7 +1713,6 @@
       </div>
     </div>
 
-    <!-- CARDS DETALHADOS DE PORTOS -->
     <div class="fluxo-card">
       <h3>Portos de exportação</h3>
       <p>Capacidade, operação e indicadores de desempenho</p>
@@ -1352,7 +1725,6 @@
     <h2 class="section-title">Gargalos & riscos</h2>
     <p class="section-sub">Monitoramento de pontos críticos na cadeia</p>
 
-    <!-- FILTROS AVANÇADOS -->
     <div class="filtros-avancados">
       <div class="filtro-grupo">
         <label>Tipo</label>
@@ -1398,7 +1770,6 @@
     <h3 style="color:#1d1d1f; margin: 32px 0 16px; font-size: 20px; font-weight: 600; letter-spacing: -0.01em;">Gargalos identificados</h3>
     <div class="gargalos-grid" id="lista-gargalos"></div>
 
-    <!-- TIMELINE DE EVENTOS -->
     <div class="timeline">
       <h3>Timeline de eventos críticos</h3>
       <p>Histórico de ocorrências e ações de mitigação</p>
@@ -1407,6 +1778,109 @@
   </section>
 
 </main>
+
+<!-- ===== CHATBOT IA ===== -->
+<button class="chatbot-fab" id="chatbot-fab" onclick="toggleChatbot()" title="Assistente IA">
+  <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z" fill="white"/>
+    <path d="M12 6v6l4 2" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
+    <circle cx="8" cy="12" r="1" fill="white"/>
+    <circle cx="16" cy="12" r="1" fill="white"/>
+  </svg>
+</button>
+
+<div class="chatbot-overlay" id="chatbot-overlay" onclick="toggleChatbot()"></div>
+
+<div class="chatbot-container" id="chatbot-container">
+  <div class="chatbot-header">
+    <div class="chatbot-header-info">
+      <div class="chatbot-avatar">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 2L3 7v10l9 5 9-5V7l-9-5z" stroke="white" stroke-width="1.5" stroke-linejoin="round"/>
+          <path d="M12 8v8M8 10v4M16 10v4" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+        <div class="status-dot"></div>
+      </div>
+      <div class="chatbot-header-text">
+        <h3>AgroChain AI</h3>
+        <p id="chatbot-status">Assistente inteligente · NVIDIA NIM</p>
+      </div>
+    </div>
+    <div class="chatbot-header-actions">
+      <button onclick="openConfigModal()" title="Configurações">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M12 15a3 3 0 100-6 3 3 0 000 6z" stroke="currentColor" stroke-width="1.6"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 01-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z" stroke="currentColor" stroke-width="1.6"/></svg>
+      </button>
+      <button onclick="clearChat()" title="Limpar conversa">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M3 6h18M8 6V4a2 2 0 012-2h4a2 2 0 012 2v2m3 0v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6h14z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <button onclick="toggleChatbot()" title="Fechar">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M18 6L6 18M6 6l12 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="chatbot-messages" id="chatbot-messages">
+    <!-- Mensagens serão inseridas aqui -->
+  </div>
+
+  <div class="chatbot-input-area">
+    <div class="chatbot-input-wrapper">
+      <textarea id="chatbot-input" placeholder="Pergunte sobre embarques, rotas, gargalos..." rows="1" onkeydown="handleInputKeydown(event)"></textarea>
+      <button class="chatbot-send-btn" id="chatbot-send" onclick="sendMessage()" disabled>
+        <svg viewBox="0 0 24 24" fill="none"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="chatbot-footer">
+    Powered by NVIDIA NIM · Meta Llama 3.1 · Dados em tempo real
+  </div>
+</div>
+
+<!-- Modal de Configuração -->
+<div class="config-modal" id="config-modal">
+  <div class="config-modal-content">
+    <h2>Configurar Assistente IA</h2>
+    <p class="subtitle">Configure sua API key da NVIDIA para ativar o assistente inteligente</p>
+    
+    <div class="form-group">
+      <label>API Key NVIDIA</label>
+      <input type="password" id="config-api-key" placeholder="nvapi-xxxxxxxxxxxxxxxx">
+      <p class="help-text">
+        Obtenha sua API key gratuita em <a href="https://build.nvidia.com/" target="_blank">build.nvidia.com</a>. 
+        A chave é armazenada localmente no seu navegador e nunca é enviada a terceiros.
+      </p>
+    </div>
+
+    <div class="form-group">
+      <label>Modelo</label>
+      <select id="config-model">
+        <option value="meta/llama-3.1-70b-instruct">Meta Llama 3.1 70B (Recomendado)</option>
+        <option value="meta/llama-3.1-405b-instruct">Meta Llama 3.1 405B (Mais preciso)</option>
+        <option value="meta/llama-3.3-70b-instruct">Meta Llama 3.3 70B</option>
+        <option value="mistralai/mistral-large">Mistral Large</option>
+        <option value="google/gemma-2-27b-it">Google Gemma 2 27B</option>
+        <option value="nvidia/llama-3.1-nemotron-70b-instruct">NVIDIA Llama 3.1 Nemotron 70B</option>
+      </select>
+      <p class="help-text">
+        Modelos maiores são mais precisos mas podem ser mais lentos. Recomendamos Llama 3.1 70B para melhor equilíbrio.
+      </p>
+    </div>
+
+    <div class="form-group">
+      <label>Temperatura (criatividade)</label>
+      <input type="range" id="config-temperature" min="0" max="1" step="0.1" value="0.3" style="width:100%;">
+      <p class="help-text">
+        Valores mais baixos (0.1) = respostas mais precisas. Valores mais altos (0.8) = respostas mais criativas.
+      </p>
+    </div>
+
+    <div class="config-modal-actions">
+      <button class="btn btn-secondary" onclick="closeConfigModal()">Cancelar</button>
+      <button class="btn" onclick="saveConfig()">Salvar configuração</button>
+    </div>
+  </div>
+</div>
 
 <script>
 /* =========================================================
@@ -1424,7 +1898,6 @@ const MODAIS = ["Rodoviário","Ferroviário","Hidroviário","Cabotagem"];
 const STATUS = ["Em Armazém","Em Trânsito Interno","Atracando","Embarcado","Em Alto-Mar","Entregue","Retido Alfândega","Atrasado"];
 const OPERADORES = ["Rumo Logística","JBS Logistics","Bunge","Cargill","Amaggi","Louis Dreyfus","Maersk","MSC","CMA CGM"];
 
-// Dados detalhados dos portos
 const PORTOS_DETALHES = {
   "Santos (SP)": { capacidade: 150, calado: 15, filas: 12, eficiencia: 78, cor: "#0071e3" },
   "Paranaguá (PR)": { capacidade: 85, calado: 14, filas: 8, eficiencia: 82, cor: "#34c759" },
@@ -1435,7 +1908,6 @@ const PORTOS_DETALHES = {
   "Vitória (ES)": { capacidade: 30, calado: 14, filas: 3, eficiencia: 83, cor: "#5856d6" }
 };
 
-// Dados de modais para simulador
 const MODAIS_DADOS = {
   "Rodoviário": { custoBase: 35, tempoBase: 5, capacidade: 30, emissao: "Alta", flexibilidade: "Alta" },
   "Ferroviário": { custoBase: 22, tempoBase: 7, capacidade: 100, emissao: "Média", flexibilidade: "Média" },
@@ -1614,23 +2086,10 @@ function renderFluxo() {
   ).join('');
 }
 
-/* Paleta expandida estilo Apple Supply Chain */
 const PALETA = [
-  '#0071e3', // Azul Apple
-  '#34c759', // Verde
-  '#ff9500', // Laranja
-  '#af52de', // Roxo
-  '#ff3b30', // Vermelho
-  '#5ac8fa', // Azul claro
-  '#ffcc00', // Amarelo
-  '#ff2d55', // Rosa
-  '#5856d6', // Índigo
-  '#30b0c7', // Turquesa
-  '#a2845e', // Bronze
-  '#8e8e93', // Cinza
-  '#00c7be', // Teal
-  '#ff6961', // Coral
-  '#77dd77'  // Verde pastel
+  '#0071e3', '#34c759', '#ff9500', '#af52de', '#ff3b30',
+  '#5ac8fa', '#ffcc00', '#ff2d55', '#5856d6', '#30b0c7',
+  '#a2845e', '#8e8e93', '#00c7be', '#ff6961', '#77dd77'
 ];
 
 function limparCanvas(id) {
@@ -1843,8 +2302,6 @@ document.getElementById('filtro-status').addEventListener('change', renderTabela
 document.getElementById('filtro-modal').addEventListener('change', renderTabelaEmbarques);
 document.getElementById('filtro-produto').addEventListener('change', renderTabelaEmbarques);
 
-// ===== FUNCIONALIDADES DE ROTAS =====
-
 function getRotas() {
   const rotas = {};
   embarques.forEach(e => {
@@ -1931,8 +2388,6 @@ function renderRotas() {
   desenharBarrasH('chart-tempo-rota', tempoRotas, v => v + ' dias');
 }
 
-// ===== FUNCIONALIDADES DE MODAIS E PORTOS =====
-
 function simularModal() {
   const origem = document.getElementById('sim-origem').value;
   const porto = document.getElementById('sim-porto').value;
@@ -1948,7 +2403,7 @@ function simularModal() {
   
   MODAIS.forEach(modal => {
     const dados = MODAIS_DADOS[modal];
-    const distancia = Math.random() * 500 + 300; // km simulado
+    const distancia = Math.random() * 500 + 300;
     const custo = (dados.custoBase * volume * (distancia / 1000)).toFixed(0);
     const tempo = (dados.tempoBase + (distancia / 100)).toFixed(1);
     const eficiencia = (100 - (dados.custoBase * 2)).toFixed(0);
@@ -1963,7 +2418,6 @@ function simularModal() {
     });
   });
   
-  // Encontrar o melhor (menor custo)
   const melhor = resultados.reduce((min, r) => r.custo < min.custo ? r : min);
   
   grid.innerHTML = resultados.map(r => `
@@ -1996,9 +2450,7 @@ function renderPortos() {
     
     return `
       <div class="porto-card" style="--porto-color: ${detalhes.cor};">
-        <div class="porto-nome">
-          ${porto}
-        </div>
+        <div class="porto-nome">${porto}</div>
         <div class="porto-estado">${porto.split('(')[1]?.replace(')','') || ''}</div>
         <div class="porto-metricas">
           <div class="porto-metrica">
@@ -2048,8 +2500,6 @@ function renderModais() {
 
   renderPortos();
 }
-
-// ===== FUNCIONALIDADES DE GARGALOS =====
 
 const GARGALOS_DATA = [
   {id:1, titulo:"Rodovia BR-163", tipo:"Infraestrutura", desc:"Pavimentação irregular e filas de até 100km na safra. Perda de 2-3 dias por viagem.", impacto:12.5, embarquesAfetados:8, critico:true, cor:"#ff3b30"},
@@ -2122,7 +2572,6 @@ function renderGargalos() {
     </div>
   `).join('');
 
-  // Timeline
   const timeline = document.getElementById('timeline-lista');
   timeline.innerHTML = TIMELINE_EVENTOS.map(e => `
     <div class="timeline-item" style="--evento-color:${e.cor};">
@@ -2153,8 +2602,443 @@ function renderAll() {
   renderGargalos();
 }
 
+/* =========================================================
+   CHATBOT IA - INTEGRAÇÃO NVIDIA NIM
+========================================================= */
+
+const CHAT_CONFIG_KEY = 'agrochain_chat_config';
+const CHAT_HISTORY_KEY = 'agrochain_chat_history';
+
+let chatConfig = JSON.parse(localStorage.getItem(CHAT_CONFIG_KEY)) || {
+  apiKey: '',
+  model: 'meta/llama-3.1-70b-instruct',
+  temperature: 0.3
+};
+
+let chatHistory = JSON.parse(localStorage.getItem(CHAT_HISTORY_KEY)) || [];
+let isChatOpen = false;
+let isProcessing = false;
+
+// System prompt com contexto completo do sistema
+function getSystemPrompt() {
+  const vol = embarques.reduce((s,e)=>s+e.volume,0);
+  const receita = embarques.reduce((s,e)=>s+e.custo*3.5,0);
+  const ativos = embarques.filter(e => ['Em Trânsito Interno','Atracando','Embarcado','Em Alto-Mar'].includes(e.status)).length;
+  const atrasados = embarques.filter(e=>e.status==='Atrasado');
+  const retidos = embarques.filter(e=>e.status==='Retido Alfândega');
+  const tempoMedio = embarques.reduce((s,e)=>s+e.tempo,0) / embarques.length;
+  const custoMedio = embarques.reduce((s,e)=>s+e.custoPorTonelada,0) / embarques.length;
+  
+  const porProduto = {};
+  PRODUTOS.forEach(p => porProduto[p] = 0);
+  embarques.forEach(e => porProduto[e.produto] += e.volume);
+  
+  const porModal = {};
+  MODAIS.forEach(m => porModal[m] = 0);
+  embarques.forEach(e => porModal[e.modal] += e.volume);
+  
+  const porPorto = {};
+  PORTOS.forEach(p => porPorto[p] = 0);
+  embarques.forEach(e => porPorto[e.porto] += e.volume);
+  
+  const porDestino = {};
+  DESTINOS.forEach(d => porDestino[d] = 0);
+  embarques.forEach(e => porDestino[e.destino] += e.volume);
+
+  return `Você é o AgroChain AI, um assistente inteligente especializado em supply chain agrícola brasileiro. 
+Você tem acesso em tempo real aos dados do sistema AgroChain e pode analisar, responder perguntas e sugerir ações.
+
+## CONTEXTO ATUAL DO SISTEMA (Safra 2025/26):
+
+### KPIs GERAIS:
+- Volume total embarcado: ${(vol/1000).toFixed(1)} mil toneladas
+- Receita FOB estimada: US$ ${(receita/1e9).toFixed(2)} bilhões
+- Embarques ativos (em trânsito): ${ativos}
+- Embarques atrasados: ${atrasados.length}
+- Embarques retidos em alfândega: ${retidos.length}
+- Tempo médio de trânsito: ${tempoMedio.toFixed(1)} dias
+- Custo médio por tonelada: US$ ${custoMedio.toFixed(2)}
+
+### PRODUTOS (volume em toneladas):
+${Object.entries(porProduto).filter(([k,v])=>v>0).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`- ${k}: ${fmtNum(v)} t`).join('\n')}
+
+### MODAIS DE TRANSPORTE:
+${Object.entries(porModal).filter(([k,v])=>v>0).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`- ${k}: ${fmtNum(v)} t (${((v/vol)*100).toFixed(1)}%)`).join('\n')}
+
+### PORTOS (volume movimentado):
+${Object.entries(porPorto).filter(([k,v])=>v>0).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`- ${k}: ${fmtNum(v)} t`).join('\n')}
+
+### DESTINOS DE EXPORTAÇÃO:
+${Object.entries(porDestino).filter(([k,v])=>v>0).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`- ${k}: ${fmtNum(v)} t`).join('\n')}
+
+### GARGALOS CRÍTICOS IDENTIFICADOS:
+${GARGALOS_DATA.map(g=>`- ${g.titulo} (${g.tipo}): ${g.desc} | Impacto: US$ ${g.impacto} Mi | ${g.embarquesAfetados} embarques afetados | Severidade: ${g.critico?'CRÍTICA':'MODERADA'}`).join('\n')}
+
+### EMBARQUES ATRASADOS:
+${atrasados.map(e=>`- #${String(e.id).padStart(4,'0')}: ${e.produto} de ${e.origem} para ${e.destino} via ${e.porto} | ${e.tempo} dias | US$ ${fmtNum(e.custo)}`).join('\n') || 'Nenhum embarque atrasado'}
+
+### EMBARQUES RETIDOS:
+${retidos.map(e=>`- #${String(e.id).padStart(4,'0')}: ${e.produto} de ${e.origem} para ${e.destino} via ${e.porto} | ${e.tempo} dias`).join('\n') || 'Nenhum embarque retido'}
+
+## SUAS CAPACIDADES:
+1. **Análise de dados**: Você pode analisar qualquer aspecto dos dados acima
+2. **Recomendações**: Sugerir rotas, modais e ações de mitigação
+3. **Diagnóstico**: Identificar problemas e gargalos
+4. **Previsões**: Estimar impactos de decisões
+5. **Ações no sistema**: Você pode sugerir que o usuário execute ações específicas
+
+## DIRETRIZES DE RESPOSTA:
+- Seja conciso e direto, mas completo quando necessário
+- Use dados reais do sistema para fundamentar suas respostas
+- Formate números com separadores de milhar (ex: 45.000)
+- Use emojis com moderação para destacar pontos importantes (📊 🚢 ⚠️ ✅ 🎯)
+- Quando apropriado, sugira ações concretas que o usuário pode tomar
+- Se não souber algo, seja honesto e sugira onde o usuário pode encontrar a informação
+- Responda sempre em português brasileiro
+- Use markdown para formatar listas, negritos e destaques quando útil
+
+## EXEMPLOS DE PERGUNTAS QUE VOCÊ PODE RESPONDER:
+- "Qual o status dos embarques?"
+- "Quais são os principais gargalos?"
+- "Qual a rota mais eficiente para soja?"
+- "Como reduzir custos logísticos?"
+- "Qual modal é melhor para milho?"
+- "Quais portos estão com problemas?"
+- "Analise o desempenho da China como destino"
+- "Sugira ações para os embarques atrasados"`;
+}
+
+function toggleChatbot() {
+  isChatOpen = !isChatOpen;
+  const container = document.getElementById('chatbot-container');
+  const overlay = document.getElementById('chatbot-overlay');
+  
+  if (isChatOpen) {
+    container.classList.add('ativo');
+    overlay.classList.add('ativo');
+    
+    if (chatHistory.length === 0) {
+      showWelcomeMessage();
+    } else {
+      renderChatHistory();
+    }
+    
+    setTimeout(() => {
+      document.getElementById('chatbot-input').focus();
+    }, 100);
+  } else {
+    container.classList.remove('ativo');
+    overlay.classList.remove('ativo');
+  }
+}
+
+function showWelcomeMessage() {
+  const messagesDiv = document.getElementById('chatbot-messages');
+  
+  const welcomeHTML = `
+    <div>
+      <strong>Olá! 👋 Sou o AgroChain AI</strong><br><br>
+      Sou seu assistente inteligente para análise da cadeia logística agrícola. Tenho acesso em tempo real a todos os dados do sistema e posso ajudar com:
+      <ul>
+        <li>📊 <strong>Análise de embarques</strong> e status</li>
+        <li>🚢 <strong>Otimização de rotas</strong> e modais</li>
+        <li>⚠️ <strong>Identificação de gargalos</strong> e riscos</li>
+        <li>💡 <strong>Recomendações</strong> para reduzir custos</li>
+        <li>🎯 <strong>Ações estratégicas</strong> baseadas em dados</li>
+      </ul>
+      <br>
+      <em>Para começar, configure sua API key da NVIDIA nas configurações (ícone ⚙️ acima).</em>
+    </div>
+  `;
+  
+  addMessage('assistant', welcomeHTML, [
+    'Qual o status atual dos embarques?',
+    'Quais são os principais gargalos?',
+    'Como posso reduzir custos?',
+    'Analise o desempenho dos portos'
+  ]);
+}
+
+function renderChatHistory() {
+  const messagesDiv = document.getElementById('chatbot-messages');
+  messagesDiv.innerHTML = '';
+  
+  chatHistory.forEach(msg => {
+    const msgDiv = document.createElement('div');
+    msgDiv.className = `chat-message ${msg.role}`;
+    msgDiv.innerHTML = `
+      <div class="chat-message-avatar">
+        ${msg.role === 'assistant' ? '🤖' : '👤'}
+      </div>
+      <div class="chat-message-content">${msg.content}</div>
+    `;
+    messagesDiv.appendChild(msgDiv);
+  });
+  
+  messagesDiv.scrollTop = messagesDiv.scrollHeight;
+}
+
+function addMessage(role, content, suggestions = null) {
+  const messagesDiv = document.getElementById('chatbot-messages');
+  const msgDiv = document.createElement('div');
+  msgDiv.className = `chat-message ${role}`;
+  
+  let suggestionsHTML = '';
+  if (suggestions && suggestions.length > 0) {
+    suggestionsHTML = `
+      <div class="chat-suggestions">
+        ${suggestions.map(s => `<button class="chat-suggestion" onclick="useSuggestion('${s.replace(/'/g, "\\'")}')">${s}</button>`).join('')}
+      </div>
+    `;
+  }
+  
+  msgDiv.innerHTML = `
+    <div class="chat-message-avatar">
+      ${role === 'assistant' ? '🤖' : '👤'}
+    </div>
+    <div class="chat-message-content">
+      ${content}
+      ${suggestionsHTML}
+    </div>
+  `;
+  
+  messagesDiv.appendChild(msgDiv);
+  messagesDiv.scrollTop = messagesDiv.scrollHeight;
+  
+  chatHistory.push({ role, content });
+  localStorage.setItem(CHAT_HISTORY_KEY, JSON.stringify(chatHistory));
+}
+
+function showTypingIndicator() {
+  const messagesDiv = document.getElementById('chatbot-messages');
+  const typingDiv = document.createElement('div');
+  typingDiv.className = 'chat-message assistant';
+  typingDiv.id = 'typing-indicator';
+  typingDiv.innerHTML = `
+    <div class="chat-message-avatar">🤖</div>
+    <div class="chat-message-content">
+      <div class="chat-typing">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </div>
+  `;
+  messagesDiv.appendChild(typingDiv);
+  messagesDiv.scrollTop = messagesDiv.scrollHeight;
+}
+
+function removeTypingIndicator() {
+  const typing = document.getElementById('typing-indicator');
+  if (typing) typing.remove();
+}
+
+function useSuggestion(text) {
+  document.getElementById('chatbot-input').value = text;
+  updateSendButton();
+  sendMessage();
+}
+
+function handleInputKeydown(event) {
+  if (event.key === 'Enter' && !event.shiftKey) {
+    event.preventDefault();
+    sendMessage();
+  }
+}
+
+function updateSendButton() {
+  const input = document.getElementById('chatbot-input');
+  const sendBtn = document.getElementById('chatbot-send');
+  sendBtn.disabled = !input.value.trim() || isProcessing;
+}
+
+document.getElementById('chatbot-input').addEventListener('input', function() {
+  this.style.height = 'auto';
+  this.style.height = Math.min(this.scrollHeight, 120) + 'px';
+  updateSendButton();
+});
+
+async function sendMessage() {
+  const input = document.getElementById('chatbot-input');
+  const message = input.value.trim();
+  
+  if (!message || isProcessing) return;
+  
+  if (!chatConfig.apiKey) {
+    addMessage('assistant', 
+      '⚠️ <strong>API Key não configurada!</strong><br><br>' +
+      'Para usar o assistente IA, você precisa configurar sua API key da NVIDIA.<br><br>' +
+      '1. Acesse <a href="https://build.nvidia.com/" target="_blank" style="color:#0071e3;">build.nvidia.com</a><br>' +
+      '2. Crie uma conta gratuita<br>' +
+      '3. Gere sua API key<br>' +
+      '4. Clique no ícone ⚙️ acima e configure<br><br>' +
+      '<em>A API key é armazenada apenas no seu navegador.</em>'
+    );
+    return;
+  }
+  
+  input.value = '';
+  input.style.height = 'auto';
+  updateSendButton();
+  
+  addMessage('user', message);
+  
+  isProcessing = true;
+  updateSendButton();
+  showTypingIndicator();
+  
+  try {
+    const response = await callNvidiaAPI(message);
+    removeTypingIndicator();
+    
+    // Processar resposta e adicionar sugestões contextuais
+    const suggestions = generateSuggestions(message, response);
+    addMessage('assistant', formatMarkdown(response), suggestions);
+    
+  } catch (error) {
+    removeTypingIndicator();
+    addMessage('assistant', 
+      '❌ <strong>Erro na comunicação com a IA</strong><br><br>' +
+      `Detalhes: ${error.message}<br><br>` +
+      'Verifique sua API key nas configurações e tente novamente.'
+    );
+  } finally {
+    isProcessing = false;
+    updateSendButton();
+  }
+}
+
+async function callNvidiaAPI(userMessage) {
+  const messages = [
+    { role: 'system', content: getSystemPrompt() },
+    ...chatHistory.slice(-10).map(m => ({
+      role: m.role,
+      content: m.content.replace(/<[^>]*>/g, '') // Remove HTML tags
+    })),
+    { role: 'user', content: userMessage }
+  ];
+  
+  const response = await fetch('https://integrate.api.nvidia.com/v1/chat/completions', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'Authorization': `Bearer ${chatConfig.apiKey}`
+    },
+    body: JSON.stringify({
+      model: chatConfig.model,
+      messages: messages,
+      temperature: chatConfig.temperature,
+      max_tokens: 1024,
+      top_p: 0.9,
+      stream: false
+    })
+  });
+  
+  if (!response.ok) {
+    const errorData = await response.json().catch(() => ({}));
+    throw new Error(errorData.error?.message || `HTTP ${response.status}: ${response.statusText}`);
+  }
+  
+  const data = await response.json();
+  return data.choices[0].message.content;
+}
+
+function formatMarkdown(text) {
+  // Converter markdown básico para HTML
+  return text
+    .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+    .replace(/\*(.+?)\*/g, '<em>$1</em>')
+    .replace(/`(.+?)`/g, '<code>$1</code>')
+    .replace(/^### (.+)$/gm, '<h4>$1</h4>')
+    .replace(/^## (.+)$/gm, '<h3>$1</h3>')
+    .replace(/^# (.+)$/gm, '<h2>$1</h2>')
+    .replace(/^\- (.+)$/gm, '<li>$1</li>')
+    .replace(/^\* (.+)$/gm, '<li>$1</li>')
+    .replace(/(<li>.*<\/li>)/s, '<ul>$1</ul>')
+    .replace(/\n\n/g, '<br><br>')
+    .replace(/\n/g, '<br>');
+}
+
+function generateSuggestions(userMessage, response) {
+  const msg = userMessage.toLowerCase();
+  
+  if (msg.includes('status') || msg.includes('embarque')) {
+    return ['Quais estão atrasados?', 'Analise os gargalos', 'Como otimizar rotas?'];
+  }
+  if (msg.includes('gargalo') || msg.includes('problema')) {
+    return ['Sugira ações de mitigação', 'Qual o impacto financeiro?', 'Como reroteirizar?'];
+  }
+  if (msg.includes('custo') || msg.includes('reduzir')) {
+    return ['Qual modal é mais barato?', 'Analise os portos', 'Compare rotas'];
+  }
+  if (msg.includes('rota') || msg.includes('modal')) {
+    return ['Simule diferentes modais', 'Qual o mais rápido?', 'Analise a China'];
+  }
+  if (msg.includes('porto')) {
+    return ['Qual está mais eficiente?', 'Compare Santos e Paranaguá', 'Quais têm filas?'];
+  }
+  if (msg.includes('china') || msg.includes('destino')) {
+    return ['Analise outros destinos', 'Qual destino cresce mais?', 'Como diversificar?'];
+  }
+  
+  return ['Resumo executivo', 'Principais riscos', 'Recomendações estratégicas'];
+}
+
+function clearChat() {
+  if (!confirm('Limpar todo o histórico de conversa?')) return;
+  
+  chatHistory = [];
+  localStorage.removeItem(CHAT_HISTORY_KEY);
+  document.getElementById('chatbot-messages').innerHTML = '';
+  showWelcomeMessage();
+  showToast('Conversa limpa');
+}
+
+function openConfigModal() {
+  document.getElementById('config-modal').classList.add('ativo');
+  document.getElementById('config-api-key').value = chatConfig.apiKey;
+  document.getElementById('config-model').value = chatConfig.model;
+  document.getElementById('config-temperature').value = chatConfig.temperature;
+}
+
+function closeConfigModal() {
+  document.getElementById('config-modal').classList.remove('ativo');
+}
+
+function saveConfig() {
+  const apiKey = document.getElementById('config-api-key').value.trim();
+  const model = document.getElementById('config-model').value;
+  const temperature = parseFloat(document.getElementById('config-temperature').value);
+  
+  if (!apiKey) {
+    alert('Por favor, insira sua API key da NVIDIA');
+    return;
+  }
+  
+  chatConfig = { apiKey, model, temperature };
+  localStorage.setItem(CHAT_CONFIG_KEY, JSON.stringify(chatConfig));
+  
+  closeConfigModal();
+  showToast('Configurações salvas com sucesso!');
+  
+  // Atualizar status
+  document.getElementById('chatbot-status').textContent = `Conectado · ${model.split('/').pop()}`;
+}
+
+// Inicialização
 popularSelects();
 renderAll();
+
+// Verificar se API key está configurada
+if (!chatConfig.apiKey) {
+  setTimeout(() => {
+    const fab = document.getElementById('chatbot-fab');
+    const badge = document.createElement('span');
+    badge.className = 'badge-notificacao';
+    badge.textContent = '!';
+    fab.appendChild(badge);
+  }, 1000);
+}
 </script>
 
 </body>
